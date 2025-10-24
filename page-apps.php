@@ -23,13 +23,17 @@ get_header(); ?>
 	<div class="container">
 		<main id="main" class="row pt-5 pb-5  text-left" role="main">
 			<div class="col-md-3 mb-5 text-center">
+				<a href="https://sched.gsu.edu.ph" class="mb-2 d-block"><img src="<?php echo get_stylesheet_directory_uri(); ?>/images/apps-sched.jpg" alt="hris"></a>
+				<h3 class="h2">Class &amp; Exam Schedules</h3>
+			</div>
+			<div class="col-md-3 mb-5 text-center">
 				<a href="https://hris.gsu.edu.ph" class="mb-2 d-block"><img src="<?php echo get_stylesheet_directory_uri(); ?>/images/apps-hris.jpg" alt="hris"></a>
 				<h3 class="h2">Human Resource Information System</h3>
 			</div>
-			<div class="col-md-3 mb-5 text-center">
+			<!-- <div class="col-md-3 mb-5 text-center">
 				<a href="https://siasonline.gsu.edu.ph" class="mb-2 d-block"><img src="<?php echo get_stylesheet_directory_uri(); ?>/images/apps-sias.jpg" alt="sias"></a>
 				<h3 class="h2">Student Information and Accounting System</h3>
-			</div>
+			</div> -->
 			<div class="col-md-3 mb-5 text-center">
 				<a href="https://board.gsu.edu.ph/entrance" class="mb-2 d-block"><img src="<?php echo get_stylesheet_directory_uri(); ?>/images/apps-board.jpg" alt="board"></a>
 				<h3 class="h2">The Board Room</h3>
@@ -39,15 +43,11 @@ get_header(); ?>
 				<h3 class="h2">Clinic Online Portal</h3>
 			</div>
 			<div class="col-md-3 mb-5 text-center">
-				<a href="https://forms.gsu.edu.ph" class="mb-2 d-block"><img src="<?php echo get_stylesheet_directory_uri(); ?>/images/apps-forms.jpg" alt="forms"></a>
-				<h3 class="h2"> Evaluation Forms</h3>
-			</div>
-			<div class="col-md-3 mb-5 text-center">
 				<a href="https://ict.gsu.edu.ph/password-helper" class="mb-2 d-block"><img src="<?php echo get_stylesheet_directory_uri(); ?>/images/apps-password.jpg" alt="forms"></a>
 				<h3 class="h2"> Password Generator</h3>
 			</div>
 			<div class="col-md-3 mb-5 text-center">
-				<a href="https://alumni.gsu.edu.ph" class="mb-2 d-block"><img src="<?php echo get_stylesheet_directory_uri(); ?>/images/apps-alumni.png" alt="forms"></a>
+				<a href="https://alumni.gsu.edu.ph" class="mb-2 d-block"><img src="<?php echo get_stylesheet_directory_uri(); ?>/images/apps-alumni.jpg" alt="forms"></a>
 				<h3 class="h2">Alumni Portal</h3>
 			</div>
 			<div class="col-md-3 mb-5 text-center">

@@ -1,12 +1,19 @@
-FTP upload to wp-content
+# 1) ensure ubuntu is in www-data group (you already did this; ok to run again)
+sudo usermod -a -G www-data ubuntu
 
-Add ubuntu to www-data group
+# 2) set owner: ubuntu and group: www-data across the WordPress tree
+sudo chown -R ubuntu:www-data /var/www/gsu
 
-	sudo usermod -a -G www-data ubuntu
+# 3) standard permissions: directories 755, files 644
+sudo find /var/www/gsu -type d -exec chmod 755 {} \;
+sudo find /var/www/gsu -type f -exec chmod 644 {} \;
 
-Give group write permissions to wp-content
+# 4) make wp-content (and subfolders) group-writable and setgid so new items inherit group
+sudo chmod -R 2775 /var/www/gsu/wp-content
+# this sets directory bits to rwxrwsr-x for dirs and rwxrwxr-x for recursive; 
+# ensure files keep sane perms:
+sudo find /var/www/gsu/wp-content -type f -exec chmod 664 {} \;
 
-	sudo chmod -R g+w wp-content
-	
-	
-	sudo chown ubuntu:ubuntu gsu
+# 5) tighten wp-config.php (webserver needs read access, others not)
+sudo chmod 640 /var/www/gsu/wp-config.php
+# keep ownership ubuntu:www-data (so process can read as group)

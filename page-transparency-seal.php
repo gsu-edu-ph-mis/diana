@@ -57,9 +57,14 @@ get_header(); ?>
 						<ol type="A" class="pl-5">
 							<li>FAR No. 1: SAAODB (Statement of Appropriations, Allotments, Obligations, Disbursements and Balances)
 								<ul>
+									<li>FY 2025 - 
+										<a target="_blank" href="https://drive.google.com/file/d/1rhSNNv-oSdjghSuvHAYKI3MuwuIVtNNF/preview">Q1</a>
+									</li>
 									<li>FY 2024 - 
 										<a target="_blank" href="https://drive.google.com/file/d/13O2x7WRJaP1xVjYPQbt--PpudwwMky46/preview">Q1</a>,
-										<a target="_blank" href="https://drive.google.com/file/d/1zjvdWc7s5kqxwOd6EuHiYgYMMta62vWU/preview">Q2</a>
+										<a target="_blank" href="https://drive.google.com/file/d/1zjvdWc7s5kqxwOd6EuHiYgYMMta62vWU/preview">Q2</a>,
+										<a target="_blank" href="https://drive.google.com/file/d/1AjjqRkTZMJ5pvDTPBY-SgcfhhiE_6cKK/preview">Q3</a>,
+										<a target="_blank" href="https://drive.google.com/file/d/107pZAc5Ae-ATcVw1Z5x9Q17ghCwPTSo2/preview">Q4</a>
 									</li>
 									<li>FY 2023 - 
 										<a target="_blank" href="https://drive.google.com/file/d/12n-Q7LWz-aV4Uh9mErEHFfEWBtm1RGr8/preview">Q1</a>,
@@ -108,14 +113,30 @@ get_header(); ?>
 
 							<li>FAR No. 4 – Monthly Report on Disbursement / Summary Report on Disbursement
 								<ul>
-									<li>FY 2024 - <a target="_blank" href="https://drive.google.com/file/d/1tXim3x51_FPsAjdiCdEhYknwq_wA5E1j/view?usp=sharing">Jan</a>, 
+									<li>FY 2025 - 
+										<a target="_blank" href="https://drive.google.com/file/d/1szoaERBN7Rtf4bSHnazuZZdra9eDs-jM/view?usp=sharing">Jan</a>, 
+										<a target="_blank" href="https://drive.google.com/file/d/1pxkqeVuGe2_-iInrVsBRpGJIJbu7ahFL/view?usp=sharing">Feb</a>,
+										<a target="_blank" href="https://drive.google.com/file/d/1ywHmRjEdIBdT9o4OWi4G_k2vu3P7cEoq/view?usp=sharing">Mar</a>,
+										<a target="_blank" href="https://drive.google.com/file/d/1mvcSyq_bsWe2oUAVTuAIVXeTUeZkCnLW/view?usp=sharing">Apr</a>,
+										<a target="_blank" href="https://drive.google.com/file/d/1ApYjz2Bng4HJDn1P6Yz9o0LsLewr6usF/view?usp=sharing">May</a>,
+										<a target="_blank" href="https://drive.google.com/file/d/1QJnABpO41G82V5NMxiFK6RPbNZu-5OY0/preview">Jun</a>,
+										<a target="_blank" href="https://drive.google.com/file/d/1nbt63uQoSNCXcidv8Y7fv6MlXdeJMhIr/preview">Jul</a>,
+										<a target="_blank" href="https://drive.google.com/file/d/1gLKx874wI3lDzgg3QLJpS7GhXe-gnzXV/preview">Aug</a>,
+										<a target="_blank" href="https://drive.google.com/file/d/1jcFutT6H26zpDCctlQw7xKWyaNDudLQP/preview">Sep</a>
+									</li>
+									<li>FY 2024 - 
+										<a target="_blank" href="https://drive.google.com/file/d/1tXim3x51_FPsAjdiCdEhYknwq_wA5E1j/view?usp=sharing">Jan</a>, 
 										<a target="_blank" href="https://drive.google.com/file/d/16AZJzjaU5PF8AYuIymXyIggjLRfP1nWj/view?usp=sharing">Feb</a>,
 										<a target="_blank" href="https://drive.google.com/file/d/1r4P-y9brE3UmuZmgVgAZ3dsrCcoiwSoa/view?usp=sharing">Mar</a>,
 										<a target="_blank" href="https://drive.google.com/file/d/1TkLgVw5zQIott38-du4WsQH7Pm7RHiFH/view?usp=sharing">Apr</a>,
 										<a target="_blank" href="https://drive.google.com/file/d/1AjN0fF6tiiXTfjcVyhY5kgI_tARLyGU5/view?usp=sharing">May</a>,
 										<a target="_blank" href="https://drive.google.com/file/d/1oVp5qXVCpt_asrB60Cj0BxIosrYjhdW1/preview">Jun</a>,
 										<a target="_blank" href="https://drive.google.com/file/d/1uHPcAxi8vd8S564zZIXgX_qUlaDLT3tY/preview">Jul</a>,
-										<a target="_blank" href="https://drive.google.com/file/d/1IaTzrZpwPE1ALQdnEf2bSNJB4SXxi21P/preview">Aug</a>
+										<a target="_blank" href="https://drive.google.com/file/d/1IaTzrZpwPE1ALQdnEf2bSNJB4SXxi21P/preview">Aug</a>,
+										<a target="_blank" href="https://drive.google.com/file/d/10dyn_alwzMo_aP3AMywyNw18TQXRNOzP/preview">Sep</a>,
+										<a target="_blank" href="https://drive.google.com/file/d/1ZZm6ZqBoQiQEsu7XyHWWejy1lME-I6M7/preview">Oct</a>,
+										<a target="_blank" href="https://drive.google.com/file/d/1AN_Lhln58BeT8m2YhR1DMM2ETJRNJGXY/preview">Nov</a>,
+										<a target="_blank" href="https://drive.google.com/file/d/1bxfWUbZfC7_xLDbfDqtN1h0DZ-TkUUbW/preview">Dec</a>
 									</li>
 									<li>FY 2023 - <a target="_blank" href="https://drive.google.com/file/d/1UaimKbfYDSZ28f8wRffMDf1naPePEZ5L/preview">Jan</a>, 
 										<a target="_blank" href="https://drive.google.com/file/d/1YgLQOsi3I70qF7HVSidXDhwHG6CImvav/preview">Feb</a>,
@@ -218,9 +239,14 @@ get_header(); ?>
 							<li>BAR No. 1 – Quarterly Physical Report of Operations/Physical Plan
 
 								<ul>
+									<li>FY 2025 - 
+										<a target="_blank" href="https://drive.google.com/file/d/1Q8xUxIcZJ9DMZZnwIOhIj85cqVz5rwYU/preview">Q1</a>
+									</li>
 									<li>FY 2024 - 
 										<a target="_blank" href="https://drive.google.com/file/d/1RvqOcogKrFpJANqPGPwcqD_JLGm_mL7W/preview">Q1</a>,
-										<a target="_blank" href="https://drive.google.com/file/d/1u29AHAcZ8Zi44eoc7h4CXOq9-yl_QDQb/preview">Q2</a>
+										<a target="_blank" href="https://drive.google.com/file/d/1u29AHAcZ8Zi44eoc7h4CXOq9-yl_QDQb/preview">Q2</a>,
+										<a target="_blank" href="https://drive.google.com/file/d/18_mnD_mw48TvToEwao0niqgv9oBwtq5U/preview">Q3</a>,
+										<a target="_blank" href="https://drive.google.com/file/d/1_42WvAnzUlQ6Z988K7GwAgpEg8-6ircK/preview">Q4</a>
 									</li>
 									<li>FY 2023 - 
 										<a target="_blank" href="https://drive.google.com/file/d/1RvqOcogKrFpJANqPGPwcqD_JLGm_mL7W/preview">Q1</a>,
@@ -269,6 +295,15 @@ get_header(); ?>
 							<li>FAR No. 5 – Quarterly Report on Revenue and Other Receipts
 
 								<ul>
+									<li>FY 2025 - 
+										<a target="_blank" href="https://drive.google.com/file/d/1XkJ-j69qfOh8EAtFjZ2kogDf0WsRQSRO/preview">Q1</a>
+									</li>
+									<li>FY 2024 - 
+										<a target="_blank" href="https://drive.google.com/file/d/1nufl7TpCJV3sv_f0aLByCBf6Puxr5S-v/preview">Q1</a>,
+										<a target="_blank" href="https://drive.google.com/file/d/1QI0v-aXChBoCnyDnPtyH72tGoF4tkApt/preview">Q2</a>,
+										<a target="_blank" href="https://drive.google.com/file/d/14-uTISnCfLpyElEjz5FEI-jygjTOlbxn/preview">Q3</a>,
+										<a target="_blank" href="https://drive.google.com/file/d/1T3pDeLMWx-sA1qLnY23C6NiQJ9GV_QZ8/preview">Q4</a>
+									</li>
 									<li>FY 2023 - 
 										<a target="_blank" href="https://drive.google.com/file/d/1Qd4-CyYCnIrC7UWhdyK0LpK2HaviHYSm/preview">Q1</a>,
 										<a target="_blank" href="https://drive.google.com/file/d/1DGydWWBJwGYS0qt2V1s2v5EB4i-AdkGG/preview">Q2</a>,
@@ -331,6 +366,9 @@ get_header(); ?>
 					</li>
 					<li id="dbm-approved">DBM Approved Budget and Corresponding Targets 
 						<ol type="A">
+							<li><a target="_blank" href="https://drive.google.com/file/d/1f3pE58NtQ70_LDx-B9OsofH9PhVOZ5Fc/preview">Budget for FY 2024</a></li>
+							<!-- <li>GAA Targets for FY 2023</li> -->
+							<li><a target="_blank" href="https://drive.google.com/file/d/1oy_Ya9xDterBoG3Ibc6qR1dkPw14azcL/preview">Targets for FY 2024</a></li>
 							<li><a target="_blank" href="https://drive.google.com/file/d/1m2VIKJNrYtMz6bjRvgxg_klMryVMCGTn/preview">Budget for FY 2023</a></li>
 							<!-- <li>GAA Targets for FY 2023</li> -->
 							<li><a target="_blank" href="https://drive.google.com/file/d/1xTP9tn7kR5MUBcq_O_s6oWLsWTjRqn-0/preview">Targets for FY 2023</a></li>
@@ -343,9 +381,9 @@ get_header(); ?>
 					<li id="ppabsi">Projects, Programs and Activities, Beneficiaries, and Status of Implementation (not applicable)</li>
 					<li id="app">Annual Procurement Plan
 						<ol type="A">
-						<li>
-								<a target="_blank" href="https://drive.google.com/file/d/1VXq8KXpfBN8uUW-Hjc2lPcEm4nL1beBc/preview">FY 2025 APP Non-CSE</a>
-							</li>
+							<li><a target="_blank" href="https://drive.google.com/file/d/1rN_10jBlPJC-WUiCuKGXOvCWEESKHYxm/preview">FY 2026 Indicative APP Non-CSE</a></li>
+							<li><a target="_blank" href="https://drive.google.com/file/d/1_hDOCAaEb0h-NRv1oewPWWdqBw67_2Rz/preview">FY 2025 APP Non-CSE</a></li>
+							<li><a target="_blank" href="https://drive.google.com/file/d/10sl8xtdgXfuhVWhBqLjhGHLsrmM9rvTK/preview">FY 2025 Indicative APP Non-CSE</a></li>
 							<li><a target="_blank" href="https://drive.google.com/file/d/1B4bDXBPmg_jivB0IGfYQX52IYmQjirRC/preview">FY 2024 APP Non-CSE</a></li>
 							<li><a target="_blank" href="https://drive.google.com/file/d/10jW0dhbJzwCBAY5BKR7rbCIJkueIMVIJ/preview">FY 2024 APP-CSE</a></li>
 
@@ -385,10 +423,11 @@ get_header(); ?>
 					</li>
 					<li id="foi">People’s Freedom of Information (FOI) 
 						<ol type="A">
-							<li><a target="_blank" href="/transparency-seal/peoples-foi-manual/">People's FOI Manual</a></li>
-							<li><a target="_blank" href="/transparency-seal/one-page-foi-manual/">One-Page FOI Manual</a></li>
-							<li><a target="_blank" href="/transparency-seal/foi-reports/">FOI Reports</a></li>
-							<li><a target="_blank" href="https://www.foi.gov.ph/requests?agency=GSU">eFOI Portal</a></li>
+							<li><a target="_blank" href="https://drive.google.com/file/d/1zmnivIFHWyH53q1lFq9WhKZIS6rf-uiA/preview">People's FOI Manual</a></li>
+							<li><a target="_blank" href="https://drive.google.com/file/d/11WvS5svyOdYHJubntfOMUI-fxr111WFh/preview">One-Page FOI Manual (English)</a></li>
+							<li><a target="_blank" href="https://drive.google.com/file/d/1Fn8Wwf3Mdx0MQS3zqBd5v8YmGXs8kkwK/preview">One-Page FOI Manual (Filipino)</a></li>
+							<li><a target="_blank" href="https://drive.google.com/file/d/1rNGX349dEPSB2r9e_9-at-SktbLRu3R1/preview">FOI Reports</a></li>
+							<li><a target="_blank" href="https://www.foi.gov.ph/agencies/gsu/">eFOI Portal</a></li>
 						</ol>
 						<!-- <ol type="A">
 							<li><a target="_blank" href="https://drive.google.com/file/d/1yJvktitjpbVMju6Ba7FA--83GNni6dKX/preview">2021 FOI Inventory</a></li>
@@ -403,7 +442,8 @@ get_header(); ?>
 					</li>
 					<li id="ara">Agency’s Report on Aging of Unliquidated Cash Advances to Offices and Employees, Cash Disbursing Officer and Special Disbursing Officers
 						<ol type="A">
-							<li><a target="_blank" href="https://drive.google.com/file/d/1kuZAbcUefftgsjZmxKVYIdDK6c_jjx6g/preview">as of November 28, 2023</a></li>
+							<li><a target="_blank" href="https://drive.google.com/file/d/1X2AuGVxldTcShtD0QgrFD9cb2-TI1xcR/preview">as of November 15, 2024</a></li>
+							<li><a target="_blank" href="https://drive.google.com/file/d/1kuZAbcUefftgsjZmxKVYIdDK6c_jjx6g/preview">as of November 15, 2023</a></li>
 							<li><a target="_blank" href="https://drive.google.com/file/d/1A6WmbUBwQ2v_V-5OtozehRpEo2mRVAQr/preview">as of November 15, 2022</a></li>
 						</ol>
 						<!-- <ol type="A">
