@@ -156,6 +156,22 @@ get_header(); ?>
 							</div>
 						</div>
 					</div>
+					<div id="cthm" class="college-programs">
+						<div class="programs">
+							<div v-for="program in byTags(byTags(programs, ['cthm']), filterKeys)" class="d-flex align-items-center justify-content-between">
+								<div class="d-flex align-items-center">
+									<img v-bind:src="'<?= get_stylesheet_directory_uri(); ?>' + program.logo" width="40px" data-toggle="tooltip" v-bind:alt="program.college" v-bind:title="program.college">
+									<div class="pl-4">
+										<h2 class="h3 mb-0">${program.name} <em style="padding-left: 4px; font-size:14px; font-weight: 300; color: #111">${program.board}</em></h2>
+										<p v-if="program.majors" class="mb-0 pl-3">Major in: ${program.majors}</p>
+									</div>
+								</div>
+								<div class="legend">
+									<img v-bind:src="'<?= get_stylesheet_directory_uri(); ?>' + program.logoCampus" data-toggle="tooltip" v-bind:alt="program.campus" v-bind:title="program.campus">
+								</div>
+							</div>
+						</div>
+					</div>
 					<div id="master" class="college-programs">
 						<div class="programs">
 							<div v-for="program in byTags(byTags(programs, ['master']), filterKeys)" class="d-flex align-items-center justify-content-between">

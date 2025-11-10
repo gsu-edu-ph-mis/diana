@@ -107,6 +107,13 @@ var vApp = new Vue({
                 group: 'college',
                 photo: '/images/logos/CTE-sm.png'
             },
+            {
+                key: 'cthm',
+                name: 'College of Tourism and Hospitality Management (CTHM)',
+                checked: false,
+                group: 'college',
+                photo: '/images/logo-gsu.png'
+            },
         ],
         programs: [
             // cags
@@ -196,20 +203,20 @@ var vApp = new Vue({
             // 
             {
                 name: 'Bachelor of Science in Hospitality Management',
-                logo: '/images/logos/CBM-md.png',
+                logo: '/images/logo-gsu.png',
                 logoCampus: '/images/campus-salvador-sm.png',
                 campus: 'Salvador Campus',
-                tags: ['undergrad', 'cbm', 'salvador'],
+                tags: ['undergrad', 'cthm', 'salvador'],
                 college: 'College of Tourism and Hospitality Management (CTHM)',
                 board: '',
                 majors: ''
             },
             {
                 name: 'Bachelor of Science in Tourism Management',
-                logo: '/images/logos/CBM-md.png',
+                logo: '/images/logo-gsu.png',
                 logoCampus: '/images/campus-salvador-sm.png',
                 campus: 'Salvador Campus',
-                tags: ['undergrad', 'cbm', 'salvador'],
+                tags: ['undergrad', 'cthm', 'salvador'],
                 college: 'College of Tourism and Hospitality Management (CTHM)',
                 board: '',
                 majors: ''
@@ -338,6 +345,16 @@ var vApp = new Vue({
                 college: 'College of Teacher Education (CTE)',
                 board: '',
                 majors: 'Industrial Arts, Home Economics and Livelihood Education'
+            },
+            {
+                name: 'Bachelor of Physical Education',
+                logo: '/images/logos/CTE-md.png',
+                logoCampus: '/images/campus-salvador-sm.png',
+                campus: 'Salvador Campus',
+                tags: ['undergrad', 'cte', 'salvador'],
+                college: 'College of Teacher Education (CTE)',
+                board: '',
+                majors: ''
             },
             // {
             //     name: 'Diploma in Teaching',

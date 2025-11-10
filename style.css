@@ -302,7 +302,12 @@ div[data-pending="true"]:after {
 	padding-left: 0;
 }
 
-
+/* Tabs */
+.tab-content {
+    background: #ffffff;
+    border: 1px solid #dee2e6;
+    margin-top: -1px;
+}
 
 /* Main Navigation Bar */
 .main-bar {
@@ -2217,6 +2222,13 @@ iframe {
 	display: block;
 	outline: none !important;
 	min-width: 250px
+}
+
+.program-goals-list {
+	padding-left: 20px;
+}
+.program-goals-list li {
+	margin-bottom: 10px;
 }
 
 /* Breakpoints */

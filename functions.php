@@ -176,9 +176,9 @@ function diana_scripts() {
 		wp_deregister_script( 'jquery' );
 		wp_deregister_script( 'jquery-core' );
 	
-		// wp_register_script( 'jquery', get_template_directory_uri() . '/js/jquery.min.js' , false, NULL, true );
-		// wp_register_script( 'popper', get_template_directory_uri() . '/js/popper.min.js' , false, NULL, true );
-		// wp_register_script( 'bootstrap', get_template_directory_uri() . '/js/bootstrap.min.js' , false, NULL, true );
+		wp_register_script( 'jquery', get_template_directory_uri() . '/js/jquery.min.js' , false, NULL, true );
+		wp_register_script( 'popper', get_template_directory_uri() . '/js/popper.min.js' , false, NULL, true );
+		wp_register_script( 'bootstrap', get_template_directory_uri() . '/js/bootstrap.min.js' , false, NULL, true );
 		wp_register_script( 'videojs', get_template_directory_uri() . '/js/vjs.zencdn.net_8.5.2_video.min.js' , false, NULL, true );
 		wp_register_script( 'moment', get_template_directory_uri() . '/js/moment.min.js' , false, NULL, true );
 
@@ -205,7 +205,7 @@ function diana_scripts() {
 	if(is_page('videos')){
 		wp_enqueue_style( 'video-js', get_template_directory_uri() . '/css/vjs.zencdn.net_8.5.2_video-js.css', array(), '8.5.2');
 	}
-	wp_enqueue_style( 'diana-style', get_template_directory_uri() . '/style.css', array(), '20250428' );
+	wp_enqueue_style( 'diana-style', get_template_directory_uri() . '/style.css', array(), '20251101' );
 	
 	// Other scripts
 	if(is_page('map')){
@@ -217,7 +217,7 @@ function diana_scripts() {
 	}
 	if(is_page('academic-programs')){
 		wp_enqueue_script( 'vuejs', get_template_directory_uri() . '/js/vue.min.js', array(), false, true );
-		wp_enqueue_script( 'programs', get_template_directory_uri() . '/js/programs.min.js', array(),  '20250918', true );
+		wp_enqueue_script( 'programs', get_template_directory_uri() . '/js/programs.min.js', array(),  '20251102', true );
 	}
 	if(is_page('key-officials')){
 		wp_enqueue_script( 'vuejs', get_template_directory_uri() . '/js/vue.min.js', array(), false, true );
@@ -230,8 +230,8 @@ function diana_scripts() {
 		wp_enqueue_script( 'frames', get_template_directory_uri() . '/js/frames.js', array(), false, true );
 	}
 
-	wp_enqueue_script( 'diana-script', get_template_directory_uri() . '/js/script.min.js', array(), '20250919', true );
-	// wp_enqueue_script( 'diana-script', get_template_directory_uri() . '/js/scriptx.js', array(), '20250512', true );
+	// wp_enqueue_script( 'diana-script', get_template_directory_uri() . '/js/script.min.js', array(), '20250919', true );
+	wp_enqueue_script( 'diana-script', get_template_directory_uri() . '/js/scriptx.js', array(), '20251101', true );
 
 	if ( is_singular() && comments_open() && get_option( 'thread_comments' ) ) {
 		wp_enqueue_script( 'comment-reply' );
