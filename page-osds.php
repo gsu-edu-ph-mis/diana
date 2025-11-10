@@ -79,6 +79,16 @@ development of the students.</p>
 						</div>
 					</div>
 				</div>
+				<div class="row">
+					<div class="col-md-12 text-center">
+						<h3 class="h2 mt-5 mb-3">Student Handbook</h3>
+						<div>
+							<a href="https://drive.google.com/file/d/1flSPmnbrZ1ExJgS3qCaFQyaIok_9DfL6/view?usp=sharing">
+								<img src="<?= get_stylesheet_directory_uri(); ?>/images/osds/student-handbook-2024.jpg" alt="">
+							</a>
+						</div>
+					</div>
+				</div>
 				
 		</main>
 	</div><!-- .container -->

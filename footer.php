@@ -24,9 +24,9 @@
 			<div class="row">
 				<div class="col-md-3 mb-3 mb-md-0">
 					<h2 class="h2">
-						<a href="<?= home_url('/federated-faculty-association'); ?>" class="text-light">Federated Faculty Association</a>
+						<a href="<?= home_url('/annual-reports'); ?>" class="text-light">Annual Reports</a>
 					</h2>
-					<p>The FFA seal embodies a shield like shape that will defend the members of the association from all the atrocities of this challenging world.</p>
+					<p>View our achievements, financial performance, programs, and institutional progress.</p>
 				</div>
 				<div class="col-md-3 mb-3 mb-md-0">
 					<h2 class="h2">
