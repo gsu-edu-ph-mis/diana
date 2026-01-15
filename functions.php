@@ -183,7 +183,7 @@ function diana_scripts() {
 		wp_register_script( 'moment', get_template_directory_uri() . '/js/moment.min.js' , false, NULL, true );
 
 		wp_enqueue_script( 'jquery' );
-		if(is_page('undergraduate-programs') || is_page('graduate-programs')){
+		if(is_page('undergraduate-programs') || is_page('graduate-programs') || is_page('vision-mission-goals-mandate')){
 			wp_enqueue_script( 'popper' );
 			wp_enqueue_script( 'bootstrap' );
 		}

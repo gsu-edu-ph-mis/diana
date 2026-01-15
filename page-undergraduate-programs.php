@@ -251,6 +251,13 @@ get_header(); ?>
 							<div class="tab-content p-3">
 								<div id="cas-goals-english" class="tab-pane fade show active content-english" role="tabpanel">
 									<ol class="program-goals-list">
+										<li>Sustainability in the Arts – Promote green technology and eco-conscious practices in creative and academic pursuits. </li>
+										<li>Faith and Ethical Leadership – Instill Godliness, integrity, and social responsibility in artistic and scholarly endeavors. </li>
+										<li>Creative Innovation – Advance interdisciplinary and technology-driven approaches to artistic expression and problem-solving. </li>
+										<li>Research Excellence – Foster impactful research that enriches culture, sustainability, and the evolving arts landscape. </li>
+										<li>Human Capital Development – Equip graduates with critical thinking, leadership, and skills for global competitiveness.</li>
+									</ol>
+									<!-- <ol class="program-goals-list">
 										<li>Offer courses and activities that foster character development and moral consciousness.</li>
 										<li>Integrate sustainability and environmental awareness across all academic programs.</li>
 										<li>Promote an inclusive and respectful campus environment where ethical values and spirituality are celebrated.</li>
@@ -261,10 +268,17 @@ get_header(); ?>
 										<li>Attract and retain top-tier faculty and staff through competitive compensation and professional development opportunities.</li>
 										<li>Provide scholarships, financial aid, and mentorship programs to recruit and support talented students.</li>
 										<li>Establish lifelong learning programs and career services to prepare graduates for a rapidly changing job market.</li>
-									</ol>
+									</ol> -->
 								</div>
 								<div id="cas-goals-filipino" class="tab-pane fade content-filipino" role="tabpanel">
-								 	<ol class="program-goals-list">
+									<ol class="program-goals-list">
+										<li>Sustenabilidad sa Sining – Itaguyod ang luntiang teknolohiya at makakalikasang pamamaraan sa malikhaing at akademikong gawain. </li>
+										<li>Pananalig at Etikal na Pamumuno – Itanim ang pagkamaka-Diyos, integridad, at pananagutang panlipunan sa sining at pag-aaral. </li>
+										<li>Malikhaing Inobasyon – Pahusayin ang interdisiplinaryo at makabagong teknolohiyang pamamaraan sa pagpapahayag ng sining at paglutas ng suliranin. </li>
+										<li>Kahusayan sa Pananaliksik – Paunlarin ang pananaliksik na nagpapalalim sa kultura, sustenabilidad, at umuunlad na larangan ng sining. </li>
+										<li>Pagpapaunlad ng Yamang-Tao – Sanayin ang mga mag-aaral sa kritikal na pag-iisip, pamumuno, at kasanayang pangglobal para sa kompetisyon sa pandaigdigang antas.</li>
+									</ol>
+								 	<!-- <ol class="program-goals-list">
 										<li>Mag-alok ng mga kurso at mga aktibidad na nagpapalakas ng pag-unlad ng karakter at moral na kamalayan.</li>
 										<li>Isama ang pagiging sustainable at kamalayan sa kalikasan sa lahat ng akademikong programa.</li>
 										<li>Itaguyod ang isang kasamahan at marerespetuhang kalagayan sa kampus kung saan ang mga etikal na halaga at spiritualidad ay ipinagdiriwang.</li>
@@ -275,10 +289,17 @@ get_header(); ?>
 										<li>Mang-akit at panatilihin ang mga guro at kawani ng mataas na kalibre sa pamamagitan ng makabuluhang kabayaran at mga oportunidad sa propesyonal na pag-unlad.</li>
 										<li>Maglaan ng mga scholarship, tulong pinansyal, at mga programa ng pagsasanay upang mag-recruit at suportahan ang mga talentadong mag-aaral.</li>
 										<li>Itaguyod ang mga programa ng panghabang-buhay na pag-aaral at serbisyong pang-propesyonal upang ihanda ang mga nagtatapos para sa isang mabilis na nagbabagong merkado ng trabaho.</li>
-									</ol>
+									</ol> -->
 								</div>
 								<div id="cas-goals-hiligaynon" class="tab-pane fade content-hiligaynon" role="tabpanel">
 									<ol class="program-goals-list">
+										<li>Pagpasanyog sa Arte – Pasanyugon ang berde nga teknolohiya kag eco-conscious nga pamaagi sa malalangon kag akademikong hilikuton. </li>
+										<li>Pagtuo kag Matarung nga Pangulo – Itanum ang pagka-diyosnon, integridad, kag katungdanan sa katilingban sa malalangon kag pang-eskolar nga hilikuton. </li>
+										<li>Malalangon nga Kabag-ohan – Pasanyugon ang pangkabilogan nga disiplina kag teknolohikal nga pamaagi sa pagpahayag sang arte kag pagpangita sang solusyon.  </li>
+										<li>Kadalag-an sa Pagtukib – Pabakuron ang makaapekto nga panukib sang kultura, pagpanginmatin-aw, kag nagabag-o nga kalibutan sang arte. </li>
+										<li>Pagpalambo sang Human Capital – Ihanda ang mga nagtapos sang kinaadman sa kritikal nga pagpanumdum, pagpamuno, kag kasanagan para sa pang-kalibutan nga kompetisyon.</li>
+									</ol>
+									<!-- <ol class="program-goals-list">
 										<li>Nagahatag kita sang mga kurso kag mga aktibidades nga nagapauswag sang pag-ugyon sang karakter kag kamatuoran.</li>
 										<li>Ginahiusa naton ang pagpreserbar sg kalikasan kag ihibalo nahanungod sini sa tanan nga programa sa eskwelahan.</li>
 										<li>Ginapakamaayo ang pangkabilogan kag respetado nga palibot sa kampus diin ginadumdom ang mga prinsipyo sang katarungan kag espirituwalidad.</li>
@@ -289,7 +310,7 @@ get_header(); ?>
 										<li>Ginapabilin naton ang mga nangin maayo nga propesor kag empleyado paagi sa mga kahigayunan sa propesyonal nga pag-uswag.</li>
 										<li>Nagahatag kita sang mga bulig pinansyal, kag mga programa sang mentorship agud maalokar kag suportahan ang mga mapisan nga mga estudyante.</li>
 										<li>Nagapatindog kita sang mga programa para sa pagsunod-sunod sa pagtuon sa tanan nga henerasyon kag serbisyo para sa paghanda sang mga naggradwar sa madasig nga pagbag-o sang merkado sa trabaho.</li>
-									</ol>
+									</ol> -->
 								</div>
 							</div>
 						</div>
@@ -315,26 +336,29 @@ get_header(); ?>
 								<div class="tab-content p-3">
 									<div id="baels-objs-english" class="tab-pane fade show active content-english" role="tabpanel">
 										<ol class="program-goals-list">
-											<li>Produce graduates who can articulate a comprehensive view of the English language system and development and can communicate in English (both in oral and written works) fluently;</li>
-											<li>Facilitate English language learning in diverse social, cultural, academic and professional settings;</li>
-											<li>Engage effectively in developing well written texts/research geared towards developing a community outreach program/activity and other professional purposes; and</li>
-											<li>Participate in the generation of materials that would enhance learning and help preserve and promote Filipino culture and values.</li>
+											<li>Enhance English Proficiency – Develop strong written and spoken communication skills to support innovation and research in green technology.</li>
+											<li>Promote Ethical and Responsible Communication – Foster cultural awareness, values, and responsible language use within the context of green technology.</li>
+											<li>Strengthen Research and Critical Thinking – Equip students with research, data analysis, and critical thinking skills to contribute to language, communication, and green technology studies.</li>
+											<li>Encourage Interdisciplinary and Global Collaboration – Support teamwork across various fields and cultures to develop innovative communication strategies for green technology.</li>
+											<li>Prepare Students for Professional Success – Provide career development, leadership training, and professional communication skills for careers in green technology and innovation.</li>
 										</ol>
 									</div>
 									<div id="baels-objs-filipino" class="tab-pane fade content-filipino" role="tabpanel">
 										<ol class="program-goals-list">
-											<li>Magpalabas ng mga nagtatapos na kayang maipahayag ang isang komprehensibong pananaw ng sistema at pag-unlad ng wikang Ingles at kayang makipag-ug</li>
-											<li>Padaliin ang pag-aaral ng wikang Ingles sa iba't-ibang mga aspeto ng lipunan, kultura, akademiko, at propesyonal;</li>
-											<li>Makilahok nang epektibo sa pagbuo ng maayos na mga tekstong pananaliksik na may layuning mag-develop ng mga programa/aktibidad para sa komunidad at iba pang propesyonal na layunin; at</li>
-											<li>Makilahok sa paglikha ng mga materyales na magpapabuti sa pag-aaral at magtutulong sa pagpapreserba at pagpapalaganap ng kultura at mga halaga ng Filipino.</li>
+											<li>Pagpapahusay ng Kakayahan sa Ingles – Paunlarin ang kasanayan sa pagsulat at pagsasalita upang suportahan ang inobasyon at pananaliksik sa luntiang teknolohiya.</li>
+											<li>Pagsusulong ng Etikal at Responsableng Komunikasyon – Linangin ang kamalayang pangkultura, pagpapahalaga, at responsableng paggamit ng wika sa konteksto ng luntiang teknolohiya.</li>
+											<li>Pagtibay ng Pananaliksik at Kritikal na Pag-iisip – Sanayin ang mga mag-aaral sa pananaliksik, pagsusuri ng datos, at kritikal na pag- iisip upang makapag-ambag sa pag-aaral ng wika, komunikasyon, at luntiang teknolohiya.</li>
+											<li>Paghikayat ng Interdisiplinaryo at Pandaigdigang Pakikipagtulungan – Suportahan ang pagtutulungan sa iba’t ibang larangan at kultura upang makabuo ng makabagong estratehiya sa komunikasyon para sa luntiang teknolohiya.</li>
+											<li>Paghahanda ng mga Mag-aaral para sa Tagumpay sa Propesyon – Magbigay ng pagsasanay sa pag-unlad ng karera, pamumuno, at propesyonal na komunikasyon para sa mga trabahong may kaugnayan sa luntiang teknolohiya at inobasyon.</li>
 										</ol>
 									</div>
 									<div id="baels-objs-hiligaynon" class="tab-pane fade content-hiligaynon" role="tabpanel">
 										<ol class="program-goals-list">
-											<li>Magprodyusar kag magapadala sang mga naggradwar nga makahambal sang bug-os nga pamaagi sang sistema kag pag-uswag sang English nga lenggwahe kag makakomunikar sa Ingles (sa hambal kag sulat) sing maayo;</li>
-											<li>Magahatag sang pagtuon sang English sa nagananari-sari nga mga katilingban, kultura, akademikohanon, kag propesyonal nga mga kahimtangan;</li>
-											<li>Makigbahin sa pagsulat sang maayo nga teksto/pagsulat sang panalawsaw ukon pagpangita sang mga paagi sa pag-uswag sang mga programa/aktibidad para sa kadalag-an sang komunidad kag iban pa nga mga propesyonal nga mga tuyo; kag</li>
-											<li>Makigbahin sa paghimo sang mga materyales nga makapaayo sa pagtuon kag magbulig sa pagtipig kag pagtib-ong sang kultura kag mga balor sang mga Pilipino.</li>
+											<li>Pagpabaskog sang Kinaadman sa Ingles – Pagpalambo sang maayo nga kasanagan sa pagsulat kag paghambal para suportahan ang kabag-ohan kag panukib-bulig sa berde nga teknolohiya.</li>
+											<li>Pagpasanyog sang Matin-aw kag Responsable nga Pagpahambalanay – Pagpatubo sang kinaadman sa kultura, bili, kag responsable nga paggamit sang pulong sa konteksto sang berde nga teknolohiya.</li>
+											<li>Pagpalapad sang Pagpanalawsaw kag Kritikal nga Panghunahuna – Paghatag sang kinaadman sa panukib-bulig, pagsusi sang datos, kag kritikal nga pagpanghunahuna para makatambong sa pagtuon sang pulong, komunikasyon, kag berde nga teknolohiya.</li>
+											<li>Pagpalig-on sang Inter-disiplinaryo kag Kalibutanon nga Pagbuliganay – Pagsuporta sa pagtrabaho kaupod sang nagkalain-lain nga disiplina kag kultura para makapatigayon sang bag-o kag epektibo nga estratehiya sa komunikasyon sa berde nga teknolohiya.</li>
+											<li>Pagpanghanda sang mga Estudyante para sa Kadalag-an sa Propesyon – Paghanas sa propesyonal nga pagserbisyo, paghanas sa liderato, kag propesyonal nga komunikasyon para sa mga trabaho sa berde nga teknolohiya kag kabag-ohan.</li>
 										</ol>
 									</div>
 								</div>
