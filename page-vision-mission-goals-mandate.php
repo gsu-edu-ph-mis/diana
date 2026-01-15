@@ -24,11 +24,56 @@ get_header(); ?>
 		<main id="main" class="row pt-5 pb-5  text-left" role="main">
 			<div class="col-md-9 order-1 order-md-2 mb-5">
 				<h2 id="vision" class="mb-4">Vision</h2>
-				<p class="mb-5">By 2040, GSU is a premier university on education, green technology, innovations,and community transformation excelling in the holistic development of globally competitive, locally responsive and resilient human capital.</p>
-				
+				<div class="mb-5">
+					<ul class="nav nav-tabs" role="tablist">
+						<li class="nav-item">
+								<button class="nav-link active" data-toggle="tab" data-target="#vmgo-v-english">English</button>
+						</li>
+						<li class="nav-item">
+								<button class="nav-link" data-toggle="tab" data-target="#vmgo-v-filipino">Filipino</button>
+						</li>
+						<li class="nav-item">
+								<button class="nav-link" data-toggle="tab" data-target="#vmgo-v-hiligaynon">Hiligaynon</button>
+						</li>
+					</ul>
+					<div class="tab-content p-3">
+						<div id="vmgo-v-english" class="tab-pane fade show active content-english" role="tabpanel">
+							<p>By 2040, GSU is a premier university on education, green technology, innovations, and community transformation excelling in the holistic development of globally competitive, locally responsive, and resilient human capital.</p>
+						</div>
+						<div id="vmgo-v-filipino" class="tab-pane fade content-filipino" role="tabpanel">
+							<p>Sa taong 2040, ang GSU ay isang unibersidad na nangunguna sa larangan ng edukasyon, green technology, inobasyon, at pagbabagong-anyo ng komunidad na may kahusayan sa kabuuang pan un- lad ng matatag na sangkatauhan na may kakayahang makipagsabayang global at tumutugon sa pangangailangang lokal.</p>
+						</div>
+						<div id="vmgo-v-hiligaynon" class="tab-pane fade content-hiligaynon" role="tabpanel">
+							<p>Sa tuig 2040, ang GSU isa ka nagapanguna nga unibersidad sa edukasyon, “green technology”, mga inobasyon, kag pagbag-o sang komunidad nga nagapangibabaw sa bug-os nga pagpauswag sang mga malig-on nga katawhan nga may pangkalibutanon nga ikasarang kag makasabat sa lokal nga katungdanan.</p>
+						</div>
+					</div>
+				</div>
+				<!-- Mission -->
 				<h2 id="mission" class="mb-4">Mission</h2>
-				<p class="mb-5">GSU is committed to produce globally-competitive, technologically-equipped and research-oriented graduates of quality and innovative advanced and higher education programs in sustainable agriculture, fisheries, forestry and tourism, entrepreneurship,liberal arts, education, healthcare, sciences and good governance.</p>
-				
+				<div class="mb-5">
+					<ul class="nav nav-tabs" role="tablist">
+						<li class="nav-item">
+								<button class="nav-link active" data-toggle="tab" data-target="#vmgo-m-english">English</button>
+						</li>
+						<li class="nav-item">
+								<button class="nav-link" data-toggle="tab" data-target="#vmgo-m-filipino">Filipino</button>
+						</li>
+						<li class="nav-item">
+								<button class="nav-link" data-toggle="tab" data-target="#vmgo-m-hiligaynon">Hiligaynon</button>
+						</li>
+					</ul>
+					<div class="tab-content p-3">
+						<div id="vmgo-m-english" class="tab-pane fade show active content-english" role="tabpanel">
+							<p>GSU is committed to produce globally-competitive, technologically-equipped and research-oriented graduates of quality and innovative advanced and higher education programs in sustainable agriculture, fisheries, tourism, entrepreneurship, liberal arts, education, healthcare, sciences, and good governance.</p>
+						</div>
+						<div id="vmgo-m-filipino" class="tab-pane fade content-filipino" role="tabpanel">
+							<p>Ang GSU ay naglalayon na magkaroon ng mga gradweyts sa kolehiyo at paaralang grawado na may kasanayan at kakayahang global, bihasa sa teknolohiya, may kaalaman sa pananaliksik, mataas ang kalidad at inobatibong programa sa pagpapanatili at pagpapaunlad ng agrikultura, pangisdaan, mangugubat, turismo, negosyo, edukayon, sa malayang sining, pangangalaga sa kalusugan, agham at mabuting pamamahala.</p>
+						</div>
+						<div id="vmgo-m-hiligaynon" class="tab-pane fade content-hiligaynon" role="tabpanel">
+							<p>Ang GSU kumitido nga magapamuad sang mga gradweyts nga may pangkalibutanon nga ikasarang, hanas sa teknolohiya, kag may ihibalo sa pagtukib sang mga bag-o nga pagtulon-an nga dekalidad kag mapinahituon nga programa sa abanse kag mataas nga edukasyon sa mapinadayunon nga agrikultura, pangisda, kagulangan, turismo, negosyo, hilway nga sining, edukasyon, pag- amlig sa ikaayong lawas, siyensiya, kag mayo nga pagdumalahan.</p>
+						</div>
+					</div>
+				</div>
 				<h2 id="goal" class="mb-4">Goals</h2>
 				<ol type="" class="mb-5">
 					<li>
@@ -97,7 +142,7 @@ get_header(); ?>
 					<li>Selfless Public Service</li>
 					<li>Respect for Human Dignity</li>
 				</ol>
-				<p class="mb-5 text-right"><small><em>Source: MEMORANDUM NO. 302 Series of 2023</em></small></p>
+				<p class="mb-5 text-right"><small><em>Source: Joint Academic and Administrative Council Meeting - November 7, 2023</em></small></p>
 			</div>
 			<div class="col-md-3 order-2 order-md-1 mb-4">
 				<nav class="page-sub-menu text-center scrolling-nav mb-5">
