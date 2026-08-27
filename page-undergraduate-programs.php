@@ -689,9 +689,9 @@ get_header(); ?>
 							<div class="tab-content p-3">
 								<div id="ceit-goals-english" class="tab-pane fade show active content-english" role="tabpanel">
 									<ol class="program-goals-list">
-										<li>Provide quality and excellent education and training for the higher manpower skills of technologist, technicians and professionals;</li>
-										<li>Strengthen community involvement for technological and industrial development of the nation;</li>
-										<li>Undertake relevant technological researches and innovations that promote the use of renewable resources and the conservation of energy and natural resources;</li>
+										<li>Provide quality and excellent education and training for the higher manpower skills of engineers and industrial technologist, technicians and professionals;</li>
+										<li>Undertake relevant technological researches and innovations that promote the use of renewable energy and the wise utilization and conservation of environmental resources;</li>
+										<li>Strengthen community involvement through transfer of engineering, technological and industrial projects in a multi-disciplinary environment for the development of the nation.</li>
 										<li>Promote production of high quality goods and efficient services through green technology for socio-economic development.</li>
 									</ol>
 								</div>
@@ -1283,7 +1283,7 @@ get_header(); ?>
 					<!-- CTHM -->
 					<div id="cthm" class="college-programs">
 						<div class="program-header">
-							<!-- <img src="<?= get_stylesheet_directory_uri(); ?>/images/logos/CTHM-md.png" alt=""> -->
+							<img src="<?= get_stylesheet_directory_uri(); ?>/images/logos/CTHM-md.png" alt="">
 							<h2 class="h2">College of Tourism and Hospitality Management (CTHM)</h2>
 						</div>
 						<!--  -->
@@ -1480,7 +1480,7 @@ get_header(); ?>
 						</li>
 						<li>
 							<a href="#cthm" class="d-flex align-items-center" style="line-height: 1.2">
-								<!-- <img src="<?= get_stylesheet_directory_uri(); ?>/images/logos/CTE-sm.png" width="60" height="60" alt=""> -->
+								<img src="<?= get_stylesheet_directory_uri(); ?>/images/logos/CTHM-sm.png" width="60" height="60" alt="">
 								<span>College of Tourism and Hospitality Management (CTHM)</span>
 							</a>
 						</li>
