@@ -82,10 +82,50 @@ development of the students.</p>
 				<div class="row">
 					<div class="col-md-12 text-center">
 						<h3 class="h2 mt-5 mb-3">Student Handbook</h3>
+						<div class="row">
+							<div class="col-md-6 mb-5">
+								<h3 class="h3">Undergraduate Studies</h3>
+								<a href="https://drive.google.com/file/d/1foJTy_ljUcSqoBBUNKRufr4NiD92kUA5/view">
+									<img src="<?= get_stylesheet_directory_uri(); ?>/images/osds/student-handbook-2024.jpg" alt="">
+								</a>
+							</div>
+							<div class="col-md-6 mb-5">
+								<h3 class="h3">Graduate School</h3>
+								<a href="https://drive.google.com/file/d/1AOZk0fd1XOtu0NT6lGCLkO4de9cQH3jQ/view">
+									<img src="<?= get_stylesheet_directory_uri(); ?>/images/osds/student-handbook-gs-2025.jpg" alt="">
+								</a>
+							</div>
+						</div>
 						<div>
-							<a href="https://drive.google.com/file/d/1flSPmnbrZ1ExJgS3qCaFQyaIok_9DfL6/view?usp=sharing">
-								<img src="<?= get_stylesheet_directory_uri(); ?>/images/osds/student-handbook-2024.jpg" alt="">
-							</a>
+							
+						</div>
+					</div>
+				</div>
+				<div class="row">
+					<div class="col-md-12 pt-5">
+						<hr>
+						<h3 class="h2 mt-5 mb-5 text-center">Student Services</h3>
+						<div class="row align-items-justify">
+							<div class="col-md-2">
+								
+							</div>
+							<div class="col-md-4 mb-5">
+								<h3 class="h3">Summer 2026 Clearance</h3>
+								<p>Complete your Summer 2026 Student Clearance online. </p>
+								<a style="    display: inline-block;    border-radius: 3px;    overflow: hidden;    box-shadow: 0 0 3px #001045;" href="https://docs.google.com/forms/d/e/1FAIpQLSdybKkVngPDcuJ4fOEiCZOpwD64FfTNETL_wXJV2QbgAcnApA/viewform">
+									<img src="<?= get_stylesheet_directory_uri(); ?>/images/osds/clearance.jpg" alt="">
+								</a>
+							</div>
+							<div class="col-md-4 mb-5">
+								<h3 class="h3">1st Semester AY 2026–2027 Clearance</h3>
+								<p>Complete your Enrollment & Graduation Clearance for 1st Semester AY 2026–2027. </p>
+								<a style="    display: inline-block;    border-radius: 3px;    overflow: hidden;    box-shadow: 0 0 3px #001045;" href="https://docs.google.com/forms/d/e/1FAIpQLSc8-lmxkcMupQ1rhPs_-0DRS4sx66z1D2WIdwb-dOts13lerA/viewform?usp=dialog">
+									<img src="<?= get_stylesheet_directory_uri(); ?>/images/osds/clearance-b.jpg" alt="">
+								</a>
+							</div>
+							<div class="col-md-2">
+								
+							</div>
 						</div>
 					</div>
 				</div>
