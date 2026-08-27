@@ -28,9 +28,9 @@ get_header(); ?>
 						
 						<div class="col-md-6 official">
 							<div class="official-photo mb-3">
-								<img src="<?= get_stylesheet_directory_uri(); ?>/images/officials/prospero.devera.jpg" width="250" height="250" alt="Profile Photo">
+								<img src="<?= get_stylesheet_directory_uri(); ?>/images/officials/michelle.ong.jpg" width="250" height="250" alt="Profile Photo">
 							</div>
-							<h3 class="h3">Hon. J. Prospero E. De Vera, III</h3>
+							<h3 class="h3">Hon. Michelle A. Ong</h3>
 							<h4 class="h4">Chairperson, Commission on Higher Education</h4>
 							<h4 class="h5">Chairperson, GSU Board of Regents</h4>
 						</div>
@@ -46,21 +46,19 @@ get_header(); ?>
 					<div class="row mb-5">
 						<div class="col-md-6 official ">
 							<div class="official-photo-2 mb-3">
-								<img src="<?= get_stylesheet_directory_uri(); ?>/images/officials/allan.cayetano.jpg" width="250" height="250" alt="Profile Photo">
+								<img src="<?= get_stylesheet_directory_uri(); ?>/images/officials/loren.legarda.jpg" width="250" height="250" alt="Profile Photo">
 							</div>
-							<h3 class="h3">Hon. Allan Peter Cayetano</h3>
+							<h3 class="h3">Hon. Lorna Regina “Loren” Legarda</h3>
 							<h4 class="h4">Chairperson, Senate Committee on Higher, Technical, and Vocational Education</h4>
 							<h4 class="h5">Member</h4>
-							<!-- <h4 class="h4">Represented by: <strong>Hon. Rani E. Rodriguez</strong></h4> -->
 						</div>
 						<div class="col-md-6 official ">
 							<div class="official-photo-2 mb-3">
-								<img src="<?= get_stylesheet_directory_uri(); ?>/images/officials/mark.go.jpg" width="250" height="250" alt="Profile Photo">
+								<img src="<?= get_stylesheet_directory_uri(); ?>/images/officials/jude.acidre.jpg" width="250" height="250" alt="Profile Photo">
 							</div>
-							<h3 class="h3">Hon. Mark O. Go</h3>
+							<h3 class="h3">Hon. Jude A. Acidre</h3>
 							<h4 class="h4">Chairperson, House of Representatives Committee on Higher and Technical Education</h4>
 							<h4 class="h5">Member</h4>
-							<h4 class="h4">Represented by: <strong>Hon. Congw. Ma. Lucille L. Nava</strong></h4>
 						</div>
 					</div>
 					<div class="row mb-5">
@@ -69,7 +67,7 @@ get_header(); ?>
 								<img src="<?= get_stylesheet_directory_uri(); ?>/images/officials/arecio.casing.jpg" width="250" height="250" alt="Profile Photo">
 							</div>
 							<h3 class="h3">Hon. Arecio A. Casing, Jr.</h3>
-							<h4 class="h4">Regional Director, National Economic & Development Authority (NEDA) Region VI – Western Visayas</h4>
+							<h4 class="h4">Regional Director, Department of Economy, Planning and Development (DepDev) Region VI – Western Visayas</h4>
 							<h4 class="h5">Member</h4>
 						</div>
 						<div class="col-md-4 official ">
@@ -105,14 +103,14 @@ get_header(); ?>
 							<h4 class="h5">Member</h4>
 						</div>
 						
-						<!-- <div class="col-md-4 official ">
+						<div class="col-md-4 official ">
 							<div class="official-photo-2 mb-3">
-								<img src="<?= get_stylesheet_directory_uri(); ?>/images/officials/vizur.gaitano.jpg" width="250" height="250" alt="Profile Photo">
+								<img src="<?= get_stylesheet_directory_uri(); ?>/images/officials/jeyson.esmana.jpg" width="250" height="250" alt="Profile Photo">
 							</div>
-							<h3 class="h3">Hon. Vizur-Ty C. Gaitano</h3>
+							<h3 class="h3">Hon. Jeyson G. Esmaña</h3>
 							<h4 class="h4">Representative, Federated Alumni Association</h4>
 							<h4 class="h5">Member</h4>
-						</div> -->
+						</div>
 						<div class="col-md-4 official ">
 							<div class="official-photo-2 mb-3">
 								<img src="<?= get_stylesheet_directory_uri(); ?>/images/officials/erly.martir.jpg" width="250" height="250" alt="Profile Photo">
@@ -123,19 +121,19 @@ get_header(); ?>
 						</div>
 						<div class="col-md-4 official ">
 							<div class="official-photo-2 mb-3">
-								<img src="<?= get_stylesheet_directory_uri(); ?>/images/officials/vevelyn.velez.jpg" width="250" height="250" alt="Profile Photo">
+								<img src="<?= get_stylesheet_directory_uri(); ?>/images/officials/berlynmay.galimba.jpg" width="250" height="250" alt="Profile Photo">
 							</div>
-							<h3 class="h3">Hon. Vevelyn H. Velez</h3>
+							<h3 class="h3">Hon. Berlyn May M. Galimba</h3>
 							<h4 class="h4">President, Federated Student Republic</h4>
 							<h4 class="h5">Member</h4>
 						</div>
-						<div class="col-md-4 official ">
+						<!-- <div class="col-md-4 official ">
 							<div class="official-photo-2 mb-3">
 								<img src="<?= get_stylesheet_directory_uri(); ?>/images/officials/janet.aleman.jpg" width="250" height="250" alt="Profile Photo">
 							</div>
 							<h3 class="h3">Mrs. Janet R. Aleman</h3>
 							<h4 class="h4">University/Board Secretary</h4>
-						</div>
+						</div> -->
 					</div>
 				</div>
 			</div>

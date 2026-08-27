@@ -48,6 +48,9 @@ get_header(); ?>
 		<div class="journal journal-3">
 			<a target="_blank" href="https://journals.gsu.edu.ph/higher-education-research-review/"><img src="<?php echo get_stylesheet_directory_uri(); ?>/images/journal-3.jpg" alt="journal"></a>
 		</div>
+		<div class="journal journal-4 d-none d-md-block">
+			<a target="_blank" href="/transparency-seal"><img src="<?php echo get_stylesheet_directory_uri(); ?>/images/transparency-seal-sm.png" alt="transparency"></a>
+		</div>
 	</div>
 </section>
 <section id="section-press" class=" pt-5 pb-5" >
@@ -133,6 +136,11 @@ get_header(); ?>
 				<div class="row">
 					<div class="col-md-12 text-center">
 						<a href="<?php echo home_url(); ?>/news" class="btn btn-lg btn-primary">More News &raquo;</a>
+					</div>
+				</div>
+				<div class="row">
+					<div class="col-md-12 text-center mt-5">
+						<a class="mt-5 d-block" href="https://drive.google.com/file/d/1FmhG9ODWkrgK3sH_Rv500_o24Cp3Rd8F/view"><img src="<?= get_stylesheet_directory_uri(); ?>/images/budget-proposal.png" alt="GAD"></a>
 					</div>
 				</div>
 			</div>

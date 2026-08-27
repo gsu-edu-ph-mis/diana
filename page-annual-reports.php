@@ -23,6 +23,10 @@ get_header(); ?>
 	<div class="container">
 		<main id="main" class="row pt-5 pb-5  text-left" role="main">
 			<div class="col-md-3 mb-5 text-center">
+				<a href="https://drive.google.com/file/d/1DSYOLAlSi_w8b2ZJHoiya1bfDHzTrF_c/preview" class="mb-2 d-block"><img src="<?php echo get_stylesheet_directory_uri(); ?>/images/annual-reports/2025.jpg" alt="2025"></a>
+				<h3 class="h2">2025</h3>
+			</div>
+			<div class="col-md-3 mb-5 text-center">
 				<a href="https://drive.google.com/file/d/1DFDc2k8Yfb1Q94qnvsglccsgRSyV-Ggj/preview" class="mb-2 d-block"><img src="<?php echo get_stylesheet_directory_uri(); ?>/images/annual-reports/2024.jpg" alt="2024"></a>
 				<h3 class="h2">2024</h3>
 			</div>
