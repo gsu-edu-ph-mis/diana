@@ -2321,6 +2321,15 @@ iframe {
 	
 }
 
+.page-template-page-gad .top-nav-bar,
+.page-template-page-gad .footer,
+.page-template-page-gad .section-subfooter {
+	background: #562177;
+}
+.page-template-page-gad .section-page-title {
+	background: #663d8e;
+}
+
 /* ≥576px Small screens (large phones) */
 @media (max-width: 576px) {
     /* Styles for small screens */

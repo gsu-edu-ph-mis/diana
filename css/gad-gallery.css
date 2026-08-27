@@ -1,0 +1,245 @@
+/* GAD Accomplishment Report Gallery */
+
+/* Collage: edge to edge covers sitting directly on top of the GAD banner */
+.gad-collage {
+    overflow: hidden;
+    border-radius: 6px;
+    box-shadow: 0 .75rem 2rem rgba(58, 12, 84, .18);
+    background: #ffffff;
+}
+
+.gad-collage__row {
+    display: grid;
+    gap: 0;
+}
+
+.gad-collage__row--four {
+    grid-template-columns: repeat(4, 1fr);
+}
+
+.gad-collage__row--five {
+    grid-template-columns: repeat(5, 1fr);
+}
+
+.gad-tile {
+    position: relative;
+    display: block;
+    background: #efe9f5;
+    color: inherit;
+    text-decoration: none;
+    overflow: hidden;
+}
+
+.gad-tile:hover,
+.gad-tile:focus {
+    color: inherit;
+    text-decoration: none;
+}
+
+.gad-tile:focus {
+    outline: 3px solid #ffffff;
+    outline-offset: -3px;
+}
+
+.gad-tile__image {
+    display: block;
+    width: 100%;
+    object-fit: cover;
+    object-position: top center;
+    transition: transform .35s ease;
+}
+
+.gad-collage__row--four .gad-tile__image {
+    aspect-ratio: 4 / 5;
+}
+
+.gad-collage__row--five .gad-tile__image {
+    aspect-ratio: 5 / 7;
+}
+
+.gad-tile:hover .gad-tile__image,
+.gad-tile:focus .gad-tile__image {
+    transform: scale(1.04);
+}
+
+.gad-tile__overlay {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    padding: 32px 14px 12px;
+    background: linear-gradient(to top, rgba(43, 10, 62, .92), rgba(43, 10, 62, 0));
+    color: #ffffff;
+    text-align: left;
+    opacity: 0;
+    transform: translateY(10px);
+    transition: opacity .25s ease, transform .25s ease;
+}
+
+.gad-tile:hover .gad-tile__overlay,
+.gad-tile:focus .gad-tile__overlay {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.gad-tile__title {
+    display: block;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+.gad-tile__date {
+    display: block;
+    margin-top: 4px;
+    font-size: 12px;
+    color: rgba(255, 255, 255, .8);
+}
+
+/* Banner strip below the collage */
+.gad-banner {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    padding: 22px 20px;
+    background: linear-gradient(90deg, #6a2694 0%, #8b3fb8 50%, #6a2694 100%);
+    color: #ffffff;
+    text-align: center;
+}
+
+.gad-banner__icon {
+    flex: 0 0 auto;
+    display: block;
+    width: 60px;
+    height: 60px;
+    color: #ffffff;
+}
+
+.gad-banner__icon svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.gad-banner__text {
+    display: block;
+}
+
+.gad-banner__title {
+    display: block;
+    font-size: 34px;
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: .02em;
+    text-transform: uppercase;
+}
+
+.gad-banner__tagline {
+    display: block;
+    margin-top: 6px;
+    font-size: 19px;
+    font-weight: 400;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, .92);
+}
+
+.gad-banner__sparkle {
+    flex: 0 0 auto;
+    display: block;
+    width: 18px;
+    height: 18px;
+    color: #f7a8e0;
+}
+
+.gad-banner__sparkle svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.gad-banner__sparkle--left {
+    align-self: flex-end;
+}
+
+.gad-banner__sparkle--right {
+    align-self: flex-start;
+}
+
+.gad-banner__heart {
+    flex: 0 0 auto;
+    display: block;
+    width: 42px;
+    height: 42px;
+    color: #ff5fa8;
+}
+
+.gad-banner__heart svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+@media (max-width: 991.98px) {
+    .gad-collage__row--four,
+    .gad-collage__row--five {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .gad-collage__row--four .gad-tile__image,
+    .gad-collage__row--five .gad-tile__image {
+        aspect-ratio: 4 / 5;
+    }
+
+    .gad-banner__title {
+        font-size: 26px;
+    }
+
+    .gad-banner__tagline {
+        font-size: 15px;
+    }
+
+    .gad-banner__icon {
+        width: 46px;
+        height: 46px;
+    }
+
+    .gad-banner__heart {
+        width: 32px;
+        height: 32px;
+    }
+}
+
+@media (max-width: 767.98px) {
+    .gad-collage__row--four,
+    .gad-collage__row--five {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .gad-banner {
+        gap: 12px;
+        padding: 18px 14px;
+    }
+
+    .gad-banner__title {
+        font-size: 20px;
+    }
+
+    .gad-banner__tagline {
+        font-size: 13px;
+        letter-spacing: .08em;
+    }
+
+    .gad-banner__sparkle {
+        display: none;
+    }
+}
+
+/* Touch devices never hover, so keep the captions visible there */
+@media (hover: none) {
+    .gad-tile__overlay {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}

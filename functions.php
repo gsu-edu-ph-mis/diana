@@ -33,7 +33,7 @@ bids-and-awards
 job-posting
 research
 
-*/
+ */
 
 /**
  * Set the content width based on the theme's design and stylesheet.
@@ -88,8 +88,8 @@ function diana_setup() {
 	 * See: https://codex.wordpress.org/Function_Reference/add_theme_support#Post_Thumbnails
 	 */
 	add_theme_support( 'post-thumbnails' );
-	
-    add_image_size( 'tiny', 90, 90 );
+
+	add_image_size( 'tiny', 90, 90 );
 
 	// This theme uses wp_nav_menu() in two locations.
 	register_nav_menus( array(
@@ -122,10 +122,10 @@ function diana_setup() {
 	/*
 	 * Declare woocommerce support.
 	 */
-    add_theme_support( 'woocommerce' );
-	
+	add_theme_support( 'woocommerce' );
+
 	remove_filter( 'the_content', 'wpautop' );
-    remove_filter( 'the_excerpt', 'wpautop' );
+	remove_filter( 'the_excerpt', 'wpautop' );
 }
 endif; // diana_setup
 add_action( 'after_setup_theme', 'diana_setup' );
@@ -175,7 +175,7 @@ function diana_scripts() {
 	if(!is_admin()){
 		wp_deregister_script( 'jquery' );
 		wp_deregister_script( 'jquery-core' );
-	
+
 		wp_register_script( 'jquery', get_template_directory_uri() . '/js/jquery.min.js' , false, NULL, true );
 		wp_register_script( 'popper', get_template_directory_uri() . '/js/popper.min.js' , false, NULL, true );
 		wp_register_script( 'bootstrap', get_template_directory_uri() . '/js/bootstrap.min.js' , false, NULL, true );
@@ -190,7 +190,8 @@ function diana_scripts() {
 		if(is_page('videos')){
 			wp_enqueue_script( 'videojs' );
 		}
-		
+		//
+
 	}
 
 	// Load our main stylesheet.
@@ -205,8 +206,12 @@ function diana_scripts() {
 	if(is_page('videos')){
 		wp_enqueue_style( 'video-js', get_template_directory_uri() . '/css/vjs.zencdn.net_8.5.2_video-js.css', array(), '8.5.2');
 	}
-	wp_enqueue_style( 'diana-style', get_template_directory_uri() . '/style.css', array(), '20260722' );
-	
+	// GAD
+	if (is_page('gad-corner')) {
+		wp_enqueue_style( 'gad-gallery', get_stylesheet_directory_uri() . '/css/gad-gallery.css', array(), '1.0' );
+	}
+	wp_enqueue_style( 'diana-style', get_template_directory_uri() . '/style.css', array(), '20260827' );
+
 	// Other scripts
 	if(is_page('map')){
 		wp_enqueue_script( 'leaflet-js', get_template_directory_uri() . '/leaflet/leaflet.js', array(), false, true );
@@ -241,33 +246,33 @@ function diana_scripts() {
 add_action( 'wp_enqueue_scripts', 'diana_scripts', 99 );
 
 function diana_defer_scripts( $tag, $handle, $src ) {
-	$defer = array( 
-	  'jquery-core',
-	  'jquery-migrate',
-	  'moment',
-	  'moment-timezone-with-data-10-year-range',
-	  'simcal-qtip',
-	  'simplecalendar-imagesloaded',
-	  // 'vuejs',
-	  'programs',
-	  'konva',
-	  'frames',
-	  'diana-script'
+	$defer = array(
+		'jquery-core',
+		'jquery-migrate',
+		'moment',
+		'moment-timezone-with-data-10-year-range',
+		'simcal-qtip',
+		'simplecalendar-imagesloaded',
+		// 'vuejs',
+		'programs',
+		'konva',
+		'frames',
+		'diana-script'
 	);
 	if ( in_array( $handle, $defer ) ) {
-	   return '<script type="text/javascript" src="' . $src . '" id="' . $handle . '" defer="defer"></script>' . "\n";
+		return '<script type="text/javascript" src="' . $src . '" id="' . $handle . '" defer="defer"></script>' . "\n";
 	}
 	return $tag;
-} 
+}
 add_filter( 'script_loader_tag', 'diana_defer_scripts', 10, 3 );
 
 function diana_defer_styles( $tag, $handle, $href, $media ) {
-	$defer = array( 
-	  'bootstrap-style',
-	  'diana-style',
+	$defer = array(
+		'bootstrap-style',
+		'diana-style',
 	);
 	if ( in_array( $handle, $defer ) ) {
-	   return "<link rel='stylesheet' id='". $handle ."'  href='". $href ."' type='text/css' media='". $media ."' defer='defer' />"."\n";
+		return "<link rel='stylesheet' id='". $handle ."'  href='". $href ."' type='text/css' media='". $media ."' defer='defer' />"."\n";
 	}
 	return $tag;
 }
@@ -403,7 +408,7 @@ function disable_wp_emojicons() {
 	remove_filter( 'wp_mail', 'wp_staticize_emoji_for_email' );
 	remove_filter( 'the_content_feed', 'wp_staticize_emoji' );
 	remove_filter( 'comment_text_rss', 'wp_staticize_emoji' );
-  
+
 	// filter to remove TinyMCE emojis
 	//add_filter( 'tiny_mce_plugins', 'disable_emojicons_tinymce' );
 }
@@ -411,11 +416,11 @@ add_action( 'init', 'disable_wp_emojicons' );
 
 
 /*
-* Add directory separator if its missing. Can be \ or / depending on OS.
-*
-* @param string $string
-* @return string $string
-*/
+ * Add directory separator if its missing. Can be \ or / depending on OS.
+ *
+ * @param string $string
+ * @return string $string
+ */
 function diana_fs_right_sep( $string ){
 	$c = substr($string, -1);
 	if($c !== '/' and $c !== '\\'){
@@ -425,12 +430,12 @@ function diana_fs_right_sep( $string ){
 }
 
 /**
-* Include the view file and extract the passed variables
-* 
-* @param string $file File name of the template
-* @param array $vars Template variables passed to the template
-* @return void on success string "Not found $view_file" on fail
-*/
+ * Include the view file and extract the passed variables
+ *
+ * @param string $file File name of the template
+ * @param array $vars Template variables passed to the template
+ * @return void on success string "Not found $view_file" on fail
+ */
 function diana_view_render($file, $vars = array()){
 	$plugin_path = realpath(get_template_directory()).DIRECTORY_SEPARATOR;
 	$view_folder = $plugin_path.'views';
@@ -463,12 +468,12 @@ function diana_get_post_meta( $post_id, $key ) {
 }
 
 function diana_limit_text($text, $limit) {
-    if (str_word_count($text, 0) > $limit) {
-        $words = str_word_count($text, 2);
-        $pos   = array_keys($words);
-        $text  = substr($text, 0, $pos[$limit]) . '...';
-    }
-    return $text;
+	if (str_word_count($text, 0) > $limit) {
+		$words = str_word_count($text, 2);
+		$pos   = array_keys($words);
+		$text  = substr($text, 0, $pos[$limit]) . '...';
+	}
+	return $text;
 }
 
 function diana_get_excerpt($content, $post, $more = 'Read &raquo;') {
@@ -477,7 +482,7 @@ function diana_get_excerpt($content, $post, $more = 'Read &raquo;') {
 }
 
 function diana_custom_excerpt_length( $length ) {
-    return 20;
+	return 20;
 }
 add_filter( 'excerpt_length', 'diana_custom_excerpt_length', 999 );
 
@@ -485,19 +490,19 @@ add_filter( 'excerpt_length', 'diana_custom_excerpt_length', 999 );
 function diana_exclude_single_posts_home($query) {
 	$cat1 = get_category_by_slug( 'bac' );
 	$cat2 = get_category_by_slug( 'career' );
-    if ( ! is_admin() && $query->is_main_query() ) {
-        // if ( $query->is_search ) {
-            $query->set( 'category__not_in', array(
+	if ( ! is_admin() && $query->is_main_query() ) {
+		// if ( $query->is_search ) {
+			$query->set( 'category__not_in', array(
 				$cat1->term_id,
 				$cat2->term_id,
 			) );
-        // }
-    }
+		// }
+	}
 }
 // add_action( 'pre_get_posts', 'diana_exclude_single_posts_home' );
 
 function diana_301_redirects() {
-    global $wp;
+	global $wp;
 
 	$urls = array(
 		array(
@@ -576,7 +581,7 @@ function diana_301_redirects() {
 
 	$searchMe = $wp->request;
 	$found = array_search($searchMe, array_column($urls, 'old'));
-	
+
 	if($found !== false and $searchMe !== $urls[$found]['new']){
 		if (preg_match('/(^https:\/\/)|(^http:\/\/)/', $urls[$found]['new'])) {
 			wp_redirect( $urls[$found]['new'], 301 );
@@ -589,9 +594,9 @@ function diana_301_redirects() {
 add_action ('template_redirect', 'diana_301_redirects');
 
 function diana_register_admin_scripts($hook ) {
- 
+
 	if( 'journal' == get_post_type() || 'issue' == get_post_type() || 'article' == get_post_type() ){ // Limit loading to certain admin pages
-		
+
 		wp_enqueue_style( 'diana-admin-style', get_template_directory_uri().'/css/admin.css');
 		wp_enqueue_script( "diana-admin-script", get_template_directory_uri().'/js/admin.js', array('jquery'));
 	}
@@ -602,12 +607,12 @@ function diana_og_tags(){
 	echo '<meta property="og:url" content="'. esc_url(get_permalink())  .'" />'."\n";
 	echo '<meta property="og:title" content="'. esc_attr(get_the_title())  .'" />'."\n";
 	echo '<meta property="og:description" content="'. esc_attr(get_bloginfo('description'))  .'" />'."\n";
-    if(is_singular()) {
+	if(is_singular()) {
 		$img = get_the_post_thumbnail_url(get_the_ID(), 'medium');
 		if($img){
-        	echo '<meta property="og:image" content="'. esc_url($img)   .'" />'."\n";
+			echo '<meta property="og:image" content="'. esc_url($img)   .'" />'."\n";
 		}
-    }
+	}
 }
 add_action('wp_head', 'diana_og_tags', 1);
 
