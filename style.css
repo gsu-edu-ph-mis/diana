@@ -2321,6 +2321,13 @@ iframe {
 	
 }
 
+.page-template-page-gad .logo {
+	border: 6px solid #502876;
+	color: #502876;
+}
+.page-template-page-gad .main-bar .nav .sub-menu > li > a:hover {
+	background: #f5007f;
+}
 .page-template-page-gad .top-nav-bar,
 .page-template-page-gad .footer,
 .page-template-page-gad .section-subfooter {
