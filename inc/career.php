@@ -65,26 +65,7 @@ function diana_render_career_metabox( $post ){
 	$vars = array();
 	$vars['post'] = $post;
 	
-	$keys = [
-		'diana_career_posting_date',
-		'diana_career_closing_date',
-		'diana_career_position_title',
-		'diana_career_place_of_assignment',
-		'diana_career_plantilla',
-		'diana_career_salary_grade',
-		'diana_career_monthly_salary',
-		'diana_career_eligibility',
-		'diana_career_education',
-		'diana_career_training',
-		'diana_career_work_xp',
-		'diana_career_competency',
-		'diana_career_remarks',
-		'diana_career_documents',
-		'diana_career_recipient',
-		'diana_career_recipient_title',
-		'diana_career_recipient_address',
-		'diana_career_recipient_email'
-	];
+	$keys = diana_career_field_keys();
 	
 
 	if(empty($post->post_name)){
@@ -107,13 +88,14 @@ function diana_render_career_metabox( $post ){
 	} else {
 		$_diana_settings_career = diana_get_post_meta($post->ID, '_diana_settings_career');
 
-		for ($i = 0; $i < count($keys); $i++) {
-			$key = $keys[$i];
-			$vars[$key] = $_diana_settings_career[$key];
+		foreach ( $keys as $key ) {
+			$vars[ $key ] = diana_career_field( $_diana_settings_career, $key );
 		}
 	}
 	
-	// print_r($vars);
+	// Checked in diana_save_post_hook_career() before anything is saved.
+	wp_nonce_field( 'diana_save_career', 'diana_career_nonce' );
+
 	diana_view_render('career-settings.php', $vars);
 }
 
@@ -132,35 +114,12 @@ function diana_add_career_metabox(){
 add_action( 'add_meta_boxes', 'diana_add_career_metabox');
 
 /**
- * Save post hook
+ * Field keys stored in the _diana_settings_career meta array.
+ *
+ * @return array List of field keys.
  */
-function diana_save_post_hook_career( $post_id ){
-	global $wp_version;
-
-	// Use local variable
-	$post = $_POST;
-	
-	// Verify nonce
-	// $nonce_name = $this->nonce_name;
-	// if (!empty($post[$nonce_name])) {
-	// 	if (!wp_verify_nonce($post[$nonce_name], $this->nonce_action)) {
-	// 		return $post_id;
-	// 	}
-	// } else {
-	// 	return $post_id; // Make sure we cancel on missing nonce!
-	// }
-	
-	// Check autosave
-	if (defined('DOING_AUTOSAVE') && DOING_AUTOSAVE) {
-		return $post_id;
-	}
-
-
-	// Remove temporarily to avoid infinite loop
-	remove_action( "save_post_career", 'diana_save_post_hook_career' );
-	// Update info
-
-	$keys = [
+function diana_career_field_keys() {
+	return array(
 		'diana_career_posting_date',
 		'diana_career_closing_date',
 		'diana_career_position_title',
@@ -178,19 +137,102 @@ function diana_save_post_hook_career( $post_id ){
 		'diana_career_recipient',
 		'diana_career_recipient_title',
 		'diana_career_recipient_address',
-		'diana_career_recipient_email'
-	];
+		'diana_career_recipient_email',
+	);
+}
 
-	$_diana_settings_career_old = diana_get_post_meta($post_id, '_diana_settings_career');
+/**
+ * Multi-line fields. These keep their line breaks when cleaned.
+ *
+ * @return array List of field keys.
+ */
+function diana_career_textarea_keys() {
+	return array(
+		'diana_career_competency',
+		'diana_career_remarks',
+		'diana_career_documents',
+	);
+}
 
-	for ($i = 0; $i < count($keys); $i++) {
-		$key = $keys[$i];
-		$_diana_settings_career[$key] = isset($post[$key]) ? $post[$key] : ( $_diana_settings_career_old[$key] ? $_diana_settings_career_old[$key] : '');
+/**
+ * Read one field from a job post's meta array.
+ *
+ * @param array  $job_post_meta Meta array from diana_get_post_meta().
+ * @param string $key           Field key.
+ * @return string The value, or an empty string when the field is missing.
+ */
+function diana_career_field( $job_post_meta, $key ) {
+	if ( ! is_array( $job_post_meta ) ) {
+		return '';
+	}
+	if ( ! isset( $job_post_meta[ $key ] ) ) {
+		return '';
+	}
+	return (string) $job_post_meta[ $key ];
+}
+
+/**
+ * Format a stored Y-m-d date for display.
+ *
+ * @param string $date   Stored date.
+ * @param string $format PHP date format.
+ * @return string Formatted date, or an empty string when the date is missing or invalid.
+ */
+function diana_career_format_date( $date, $format ) {
+	if ( $date === '' ) {
+		return '';
+	}
+	$timestamp = strtotime( $date );
+	if ( $timestamp === false ) {
+		return '';
+	}
+	return date( $format, $timestamp );
+}
+
+/**
+ * Save post hook
+ */
+function diana_save_post_hook_career( $post_id ){
+
+	// Skip autosaves: the metabox fields are not sent with them.
+	if ( defined( 'DOING_AUTOSAVE' ) && DOING_AUTOSAVE ) {
+		return;
 	}
 
-	update_post_meta($post_id, '_diana_settings_career', $_diana_settings_career);
-	
-	// Add save hook
-	add_action( "save_post_career", 'diana_save_post_hook_career' );
+	// Only save when the request comes from our metabox form.
+	if ( ! isset( $_POST['diana_career_nonce'] ) ) {
+		return;
+	}
+	$nonce = sanitize_text_field( wp_unslash( $_POST['diana_career_nonce'] ) );
+	if ( ! wp_verify_nonce( $nonce, 'diana_save_career' ) ) {
+		return;
+	}
+
+	// The current user must be allowed to edit this job post.
+	if ( ! current_user_can( 'edit_post', $post_id ) ) {
+		return;
+	}
+
+	$keys          = diana_career_field_keys();
+	$textarea_keys = diana_career_textarea_keys();
+	$old_settings  = diana_get_post_meta( $post_id, '_diana_settings_career' );
+	$new_settings  = array();
+
+	foreach ( $keys as $key ) {
+		if ( isset( $_POST[ $key ] ) ) {
+			$raw_value = wp_unslash( $_POST[ $key ] );
+			if ( in_array( $key, $textarea_keys, true ) ) {
+				$new_settings[ $key ] = sanitize_textarea_field( $raw_value );
+			} else {
+				$new_settings[ $key ] = sanitize_text_field( $raw_value );
+			}
+		} else {
+			// Field not sent: keep the value already saved.
+			$new_settings[ $key ] = diana_career_field( $old_settings, $key );
+		}
+	}
+
+	// update_post_meta() unslashes its value, so slash it first to keep any backslashes the user typed.
+	update_post_meta( $post_id, '_diana_settings_career', wp_slash( $new_settings ) );
 }
-add_action( "save_post_career", 'diana_save_post_hook_career' );
+add_action( 'save_post_career', 'diana_save_post_hook_career' );

@@ -28,6 +28,7 @@ get_header(); ?>
 				require_once str_replace('\\', '/', get_template_directory()).'/inc/ICal/ICal.php';
 
 				$events = [];
+				$calendar_load_failed = false;
 				try {
 					$ical = new Ical\ICal(str_replace('\\', '/', get_template_directory()).'/inc/ICal/basic.ics', array(
 						'defaultSpan'                 => 2,     // Default value
@@ -44,19 +45,29 @@ get_header(); ?>
 					// print_r($ical->cal);
 
 				} catch (\Exception $e) {
-					die($e);
+					// Log the details for developers; show visitors a plain message without server paths.
+					error_log( 'diana calendar: could not read basic.ics: ' . $e->getMessage() );
+					$calendar_load_failed = true;
 				}
-				
-				$date = $_GET['date'];
-				if($date){
+
+				$date = '';
+				if ( isset( $_GET['date'] ) ) {
+					$date = sanitize_text_field( wp_unslash( $_GET['date'] ) );
+				}
+
+				if ( $date !== '' ) {
 					$d = DateTime::createFromFormat('Y-m-d', $date);
 				} else {
 					$d = new DateTime();
 				}
 
-				if(!$d):
+				if ( $calendar_load_failed ):
 
-					print_r('Invalid date.');
+					echo '<p>The calendar is not available right now. Please try again later.</p>';
+
+				elseif(!$d):
+
+					echo '<p>Invalid date.</p>';
 
 				else:
 					$weekStart = 0;
@@ -69,8 +80,18 @@ get_header(); ?>
 
 							$momentEventStart = DateTime::createFromFormat('Ymd', $event->dtstart);
 							$momentEventEnd = DateTime::createFromFormat('Ymd', $event->dtend);
-							$event->description = trim($event->description);
-							$priority = (!isset($event->description) || $event->description == false) ? 0 : (int)$event->description - 1;
+							// The DESCRIPTION field holds the event's priority (1 = top). Events without one get priority 0.
+							$description = '';
+							if ( isset( $event->description ) ) {
+								$description = trim( (string) $event->description );
+							}
+							$event->description = $description;
+
+							if ( $description === '' ) {
+								$priority = 0;
+							} else {
+								$priority = (int) $description - 1;
+							}
 							if(kalendaryo_is_between_dates($day['date'], $momentEventStart, $momentEventEnd)){
 								$day['events'][$priority][] = $event->summary;
 							}
@@ -111,7 +132,7 @@ get_header(); ?>
 										<?php for($p = 0; $p <= 5; $p++): ?>
 											<?php if(isset($cell['events'][$p])): ?>
 												<?php for($x = 0; $x < count($cell['events'][$p]); $x++): ?>
-													<div class="calendar-entry"><?php echo $cell['events'][$p][$x]; ?></div>
+													<div class="calendar-entry"><?php echo esc_html( $cell['events'][$p][$x] ); ?></div>
 												<?php endfor; ?>
 											<?php endif; ?>
 										<?php endfor; ?>

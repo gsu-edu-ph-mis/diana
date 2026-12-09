@@ -26,14 +26,46 @@ function diana_bac_custom_query( $query ){
 }
 // add_action('pre_get_posts', 'diana_bac_custom_query');
 
-function diana_news_query($query) {
-	$cat1 = get_category_by_slug( 'bac' );
-	$cat2 = get_category_by_slug( 'career' );
-    if ( ! is_admin() &&  @$query->query['pagename'] === 'news' && ! $query->is_search ) {
-        $query->set( 'category__not_in', array(
-            $cat1->term_id,
-            $cat2->term_id,
-        ) );
-    }
+/**
+ * Look up category IDs by slug, skipping any slug that has no category.
+ *
+ * @param array $slugs Category slugs.
+ * @return array Category IDs that were found.
+ */
+function diana_get_category_ids_by_slugs( $slugs ) {
+	$category_ids = array();
+	foreach ( $slugs as $slug ) {
+		$category = get_category_by_slug( $slug );
+		if ( ! $category ) {
+			continue;
+		}
+		$category_ids[] = $category->term_id;
+	}
+	return $category_ids;
+}
+
+/**
+ * Hide BAC and career posts from the News page.
+ */
+function diana_news_query( $query ) {
+	if ( is_admin() ) {
+		return;
+	}
+	if ( $query->is_search ) {
+		return;
+	}
+	if ( ! isset( $query->query['pagename'] ) ) {
+		return;
+	}
+	if ( $query->query['pagename'] !== 'news' ) {
+		return;
+	}
+
+	$excluded_category_ids = diana_get_category_ids_by_slugs( array( 'bac', 'career' ) );
+	if ( empty( $excluded_category_ids ) ) {
+		return;
+	}
+
+	$query->set( 'category__not_in', $excluded_category_ids );
 }
 add_action( 'pre_get_posts', 'diana_news_query' );
