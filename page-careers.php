@@ -62,11 +62,11 @@ get_header(); ?>
 									// print_r($job_post_meta);
 								?>
 								<tr>
-									<td class="text-left"><a href="<?php echo get_permalink( $job_post->ID); ?>"><u><?php echo $job_post_meta['diana_career_position_title']; ?></u></a></td>
-									<td class="text-left"><?php echo $job_post_meta['diana_career_plantilla']; ?></td>
-									<td class="text-right d-none d-md-table-cell"><?php echo date('M d Y', strtotime($job_post_meta['diana_career_posting_date'])); ?></td>
-									<td class="text-right"><?php echo date('M d Y', strtotime($job_post_meta['diana_career_closing_date'])); ?></td>
-									<td class="text-right d-none d-md-table-cell"><a class="btn btn-success" href="<?php echo get_permalink( $job_post->ID); ?>">View</a></td>
+									<td class="text-left"><a href="<?php echo esc_url( get_permalink( $job_post->ID ) ); ?>"><u><?php echo esc_html( diana_career_field( $job_post_meta, 'diana_career_position_title' ) ); ?></u></a></td>
+									<td class="text-left"><?php echo esc_html( diana_career_field( $job_post_meta, 'diana_career_plantilla' ) ); ?></td>
+									<td class="text-right d-none d-md-table-cell"><?php echo esc_html( diana_career_format_date( diana_career_field( $job_post_meta, 'diana_career_posting_date' ), 'M d Y' ) ); ?></td>
+									<td class="text-right"><?php echo esc_html( diana_career_format_date( diana_career_field( $job_post_meta, 'diana_career_closing_date' ), 'M d Y' ) ); ?></td>
+									<td class="text-right d-none d-md-table-cell"><a class="btn btn-success" href="<?php echo esc_url( get_permalink( $job_post->ID ) ); ?>">View</a></td>
 								</tr>
 								<?php 
 								endforeach

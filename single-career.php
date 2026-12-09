@@ -28,69 +28,69 @@ get_header(); ?>
 				<table class="table table-striped">
 					<tr>
 						<td><strong>Posting Date</strong></td>
-						<td><?php echo date('F d Y', strtotime($job_post_meta['diana_career_posting_date'])); ?></td>
+						<td><?php echo esc_html( diana_career_format_date( diana_career_field( $job_post_meta, 'diana_career_posting_date' ), 'F d Y' ) ); ?></td>
 					</tr>
 					<tr>
 						<td><strong>Closing Date</strong></td>
-						<td><?php echo date('F d Y', strtotime($job_post_meta['diana_career_closing_date'])); ?></td>
+						<td><?php echo esc_html( diana_career_format_date( diana_career_field( $job_post_meta, 'diana_career_closing_date' ), 'F d Y' ) ); ?></td>
 					</tr>
 					<tr>
 						<td><strong>Position</strong></td>
-						<td><?php echo $job_post_meta['diana_career_position_title']; ?></td>
+						<td><?php echo esc_html( diana_career_field( $job_post_meta, 'diana_career_position_title' ) ); ?></td>
 					</tr>
 					<tr>
 						<td><strong>Place of Assignment</strong></td>
-						<td><?php echo $job_post_meta['diana_career_place_of_assignment']; ?></td>
+						<td><?php echo esc_html( diana_career_field( $job_post_meta, 'diana_career_place_of_assignment' ) ); ?></td>
 					</tr>
 					<tr>
 						<td><strong>Plantilla Item No.</strong></td>
-						<td><?php echo $job_post_meta['diana_career_plantilla']; ?></td>
+						<td><?php echo esc_html( diana_career_field( $job_post_meta, 'diana_career_plantilla' ) ); ?></td>
 					</tr>
 					<tr>
 						<td><strong>Salary/Job/Pay Grade </strong></td>
-						<td><?php echo $job_post_meta['diana_career_salary_grade']; ?></td>
+						<td><?php echo esc_html( diana_career_field( $job_post_meta, 'diana_career_salary_grade' ) ); ?></td>
 					</tr>
 					<tr>
 						<td><strong>Monthly Salary </strong></td>
-						<td><?php echo $job_post_meta['diana_career_monthly_salary']; ?></td>
+						<td><?php echo esc_html( diana_career_field( $job_post_meta, 'diana_career_monthly_salary' ) ); ?></td>
 					</tr>
 					<tr>
 						<td><strong>Eligibility</strong></td>
-						<td><?php echo $job_post_meta['diana_career_eligibility']; ?></td>
+						<td><?php echo esc_html( diana_career_field( $job_post_meta, 'diana_career_eligibility' ) ); ?></td>
 					</tr>
 					<tr>
 						<td><strong>Education </strong></td>
-						<td><?php echo $job_post_meta['diana_career_education']; ?></td>
+						<td><?php echo esc_html( diana_career_field( $job_post_meta, 'diana_career_education' ) ); ?></td>
 					</tr>
 
 					<tr>
 						<td><strong>Training </strong></td>
-						<td><?php echo $job_post_meta['diana_career_training']; ?></td>
+						<td><?php echo esc_html( diana_career_field( $job_post_meta, 'diana_career_training' ) ); ?></td>
 					</tr>
 					<tr>
 						<td><strong>Work Experience </strong></td>
-						<td><?php echo $job_post_meta['diana_career_work_xp']; ?></td>
+						<td><?php echo esc_html( diana_career_field( $job_post_meta, 'diana_career_work_xp' ) ); ?></td>
 					</tr>
 					<tr>
 						<td><strong>Competency </strong></td>
-						<td><?php echo nl2br($job_post_meta['diana_career_competency']); ?></td>
+						<td><?php echo nl2br( esc_html( diana_career_field( $job_post_meta, 'diana_career_competency' ) ) ); ?></td>
 					</tr>
 					
 					
 				</table>
 			</div>
 			<h2 class="h2 mt-4">Instructions/Remarks:</h2>
-			<?php echo nl2br($job_post_meta['diana_career_remarks']); ?>
+			<?php echo nl2br( esc_html( diana_career_field( $job_post_meta, 'diana_career_remarks' ) ) ); ?>
 
 			<h2 class="h2 mt-4">Documents:</h2>
-			<?php echo nl2br($job_post_meta['diana_career_documents']); ?>
+			<?php echo nl2br( esc_html( diana_career_field( $job_post_meta, 'diana_career_documents' ) ) ); ?>
 
 			<p class="mb-5">QUALIFIED APPLICANTS are advised to hand in or send through courier/email their application to:</p>
 
-			<p class="mb-0"><?php echo $job_post_meta['diana_career_recipient']; ?></p>
-			<p class="mb-0"><strong><?php echo $job_post_meta['diana_career_recipient_title']; ?></strong></p>
-			<p class="mb-0"><?php echo $job_post_meta['diana_career_recipient_address']; ?></p>
-			<p class="mb-5"><a href="mailto:<?php echo $job_post_meta['diana_career_recipient_email']; ?>"><?php echo $job_post_meta['diana_career_recipient_email']; ?></a></p>
+			<p class="mb-0"><?php echo esc_html( diana_career_field( $job_post_meta, 'diana_career_recipient' ) ); ?></p>
+			<p class="mb-0"><strong><?php echo esc_html( diana_career_field( $job_post_meta, 'diana_career_recipient_title' ) ); ?></strong></p>
+			<p class="mb-0"><?php echo esc_html( diana_career_field( $job_post_meta, 'diana_career_recipient_address' ) ); ?></p>
+			<p class="mb-5"><a href="<?php echo esc_url( 'mailto:' . diana_career_field( $job_post_meta, 'diana_career_recipient_email' ) ); ?>"><?php echo esc_html( diana_career_field( $job_post_meta, 'diana_career_recipient_email' ) ); ?></a></p>
 
 			<h2 class="h2">APPLICATIONS WITH INCOMPLETE DOCUMENTS SHALL NOT BE ENTERTAINED.</h2>
 			<?php
