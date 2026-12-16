@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GSU Forged Opening</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Cormorant+Garamond:ital,wght@1,500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: solemn, epic, slow: a saga's opening titles, told through a university
+   IDEA: a forge. Molten iron poured through the university's org chart, carved in stone
+   PICTURE: full-bleed engraved org tree; camera glides branch by branch as metal reaches each office
+   COLOUR and TYPE: basalt black, molten gold-orange cooling to bronze; Cinzel engravings, Cormorant captions
+   LAYOUT: one full-screen stage, captions low centre, title centre, two quiet controls */
+:root{color-scheme:dark;--gold:#ffcf7a}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:#0b0908;overflow:hidden}
+body{color:#efe3cf;font:16px/1.5 "Cormorant Garamond",Georgia,serif}
+#stage{position:fixed;inset:0;background:radial-gradient(ellipse at 50% 45%,#2b2520 0%,#15110f 55%,#070605 100%)}
+#stage::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(ellipse at center,transparent 45%,rgba(0,0,0,.75) 100%)}
+svg#world{position:absolute;inset:0;width:100%;height:100%;display:block}
+canvas#fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;mix-blend-mode:screen}
+.cap{position:absolute;left:50%;bottom:11%;transform:translateX(-50%);text-align:center;opacity:0;pointer-events:none;
+  width:min(92vw,720px);padding:18px 24px;
+  background:radial-gradient(ellipse at center,rgba(8,6,5,.88) 0%,rgba(8,6,5,.65) 55%,transparent 76%)}
+.cap b{display:block;font:500 clamp(21px,3.8vw,34px)/1.15 Cinzel,serif;color:var(--gold);text-wrap:balance;
+  text-shadow:0 0 18px rgba(255,150,40,.55)}
+.cap i{display:block;margin-top:4px;font-size:clamp(16px,2.4vw,22px);color:#dccaa9;text-wrap:balance}
+#title{position:absolute;inset:0;display:grid;place-content:center;text-align:center;opacity:0;pointer-events:none;padding:0 16px}
+#title h1{margin:0;font:700 clamp(34px,7vw,88px)/1.08 Cinzel,serif;letter-spacing:.04em;text-wrap:balance;
+  background:linear-gradient(180deg,#fff4d6 0%,#ffc35a 45%,#b8742c 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 0 22px rgba(255,140,30,.55))}
+#title p{margin:14px 0 0;font-style:italic;font-size:clamp(18px,3vw,26px);color:#e6d3b3}
+.ctrl{position:absolute;right:max(16px,env(safe-area-inset-right));bottom:16px;display:flex;gap:10px}
+.ctrl button{min-height:44px;padding:0 18px;border-radius:22px;border:1px solid rgba(255,207,122,.4);
+  background:rgba(20,16,13,.7);color:#f1dfbd;font:500 14px Cinzel,serif;cursor:pointer}
+.ctrl button:hover{border-color:var(--gold)}
+.ctrl button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+@media(max-width:600px){.cap{bottom:13%}}
+</style>
+</head>
+<body>
+<div id="stage">
+  <svg id="world" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid meet">
+    <defs><g id="mp"></g></defs>
+    <rect x="-60" y="40" width="3780" height="1720" rx="40" fill="#231e1a" stroke="#3e352d" stroke-width="4"/>
+    <g id="grooves" fill="none" stroke-linecap="round" stroke-linejoin="round"></g>
+    <g id="labels" font-family="Cinzel,serif" text-anchor="middle"></g>
+    <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <use id="glowW" href="#mp" stroke="#ff7a1a" stroke-width="24" opacity=".16"/>
+      <use id="glowM" href="#mp" stroke="#ff9a2e" stroke-width="11" opacity=".35"/>
+      <use id="core" href="#mp" stroke="#ffd27a" stroke-width="5"/>
+      <use id="hot" href="#mp" stroke="#fff6dc" stroke-width="2"/>
+    </g>
+    <g id="tips"></g>
+  </svg>
+  <canvas id="fx"></canvas>
+  <div class="cap" id="cap"><b></b><i></i></div>
+  <div id="title"><h1>Guimaras State University</h1><p>GSU Excels as One</p></div>
+  <div class="ctrl"><button id="snd" type="button">Sound off</button><button id="replay" type="button">Replay</button></div>
+</div>
+
+<script>
+{
+const NS = 'http://www.w3.org/2000/svg';
+const $ = selector => document.querySelector(selector);
+const svg = $('#world');
+const canvas = $('#fx');
+const ctx = canvas.getContext('2d');
+const clamp01 = x => Math.max(0, Math.min(1, x));
+const progress = (t, a, b) => clamp01((t - a) / (b - a));
+const ease = x => x < .5 ? 4 * x * x * x : 1 - ((-2 * x + 2) ** 3) / 2;
+
+const END = 38;
+const NODE_DURATION = 0.9;   // seconds for metal to trace one box
+const make = (tag, attrs, parent) => {
+  const el = document.createElementNS(NS, tag);
+  for (const key in attrs) el.setAttribute(key, attrs[key]);
+  parent.appendChild(el);
+  return el;
+};
+
+// ---------- Building blocks: a carved channel (edge) or a carved box (node) ----------
+const segments = [];   // everything the metal flows through
+const labels = [];     // engraved text that lights up
+const grooveLayer = $('#grooves'), metalLayer = $('#mp'), tipLayer = $('#tips'), labelLayer = $('#labels');
+
+function addSegment(d, startTime, speedOrDuration, isDuration, isPour) {
+  make('path', { d, transform: 'translate(0 1.6)', stroke: 'rgba(255,240,220,.07)', 'stroke-width': 14 }, grooveLayer);
+  const groove = make('path', { d, stroke: '#0c0a09', 'stroke-width': 11 }, grooveLayer);
+  const length = groove.getTotalLength();
+  const metal = make('path', { d, 'stroke-dasharray': length + ' ' + (length + 10), 'stroke-dashoffset': length }, metalLayer);
+  const tip = make('circle', { r: 6, fill: '#fff3cf', opacity: 0 }, tipLayer);
+  const duration = isDuration ? speedOrDuration : length / speedOrDuration;
+  const seg = { groove, metal, tip, length, a: startTime, b: startTime + duration, pour: !!isPour };
+  segments.push(seg);
+  return seg.b;   // the time the metal arrives at the far end
+}
+
+// Edge: a channel the metal runs along at a given speed (world units per second)
+const edge = (d, startTime, speed = 600) => addSegment(d, startTime, speed, false);
+
+// Wrap a label into lines that fit the box
+function wrapLabel(text, boxWidth, fontSize) {
+  const maxChars = Math.floor((boxWidth - 26) / (fontSize * 0.68));
+  const lines = [];
+  let line = '';
+  for (const word of text.split(' ')) {
+    const candidate = line ? line + ' ' + word : word;
+    if (candidate.length > maxChars && line) { lines.push(line); line = word; }
+    else line = candidate;
+  }
+  lines.push(line);
+  return lines;
+}
+
+// Node: a rounded box, traced from its top centre, with its engraved label
+function node(label, x, y, startTime, w = 300, h = 64) {
+  const x0 = x - w / 2, x1 = x + w / 2, y0 = y - h / 2, y1 = y + h / 2, r = 10;
+  const d = `M${x} ${y0} H${x1 - r} A${r} ${r} 0 0 1 ${x1} ${y0 + r} V${y1 - r} A${r} ${r} 0 0 1 ${x1 - r} ${y1} ` +
+            `H${x0 + r} A${r} ${r} 0 0 1 ${x0} ${y1 - r} V${y0 + r} A${r} ${r} 0 0 1 ${x0 + r} ${y0} Z`;
+  make('rect', { x: x0, y: y0, width: w, height: h, rx: r, fill: 'rgba(0,0,0,.2)' }, grooveLayer);
+  const end = addSegment(d, startTime, NODE_DURATION, true);
+
+  let fontSize = 15;
+  let lines = wrapLabel(label, w, fontSize);
+  if (lines.length > 2) { fontSize = 13; lines = wrapLabel(label, w, fontSize); }
+  const lineHeight = fontSize * 1.25;
+  const text = make('text', { x, 'font-size': fontSize, fill: '#6f6253' }, labelLayer);
+  lines.forEach((ln, i) => {
+    const span = make('tspan', { x, y: y + (i - (lines.length - 1) / 2) * lineHeight + fontSize * 0.36 }, text);
+    span.textContent = ln;
+  });
+  labels.push({ el: text, at: startTime + NODE_DURATION * 0.5 });
+  return end;
+}
+
+// A column of children hanging off a spine: each child gets its own channel from the spine's start
+function spineColumn(items, startX, startY, spineX, nodeX, firstY, edgeX, startTime, speed = 620) {
+  let lastEnd = startTime;
+  items.forEach((label, i) => {
+    const y = firstY + i * 100;
+    const arrive = edge(`M${startX} ${startY} ${startX === spineX ? '' : `H${spineX}`} V${y} H${edgeX}`, startTime, speed);
+    lastEnd = Math.max(lastEnd, node(label, nodeX, y, arrive));
+  });
+  return lastEnd;
+}
+
+// ---------- The org chart, in the order the metal reaches it ----------
+const keyMoments = [];
+
+// Board of Regents
+let t = edge('M1860 -320 V88', 1.5, 260);
+segments[segments.length - 1].pour = true;
+t = node('Board of Regents', 1860, 120, t);
+keyMoments.push(t);
+
+// University and Board Secretary, President, Commission on Audit
+const secretaryArrive = edge('M1860 200 H2110', t + 0.2, 500);
+node('University and Board Secretary', 2260, 200, secretaryArrive);
+t = edge('M1860 152 V268', t, 300);
+t = node('University President', 1860, 300, t);
+keyMoments.push(t);
+node('Commission on Audit', 1400, 300, edge('M1710 300 H1550', t, 400));
+
+// The four councils
+const councilStart = 5.8;
+let councilsDone = 0;
+[['Research and Extension Council', 1260], ['Administrative Council', 1660], ['Academic Council', 2060], ['Executive Committee', 2460]]
+  .forEach(([label, x]) => {
+    const arrive = edge(`M1860 332 V390 H${x} V418`, councilStart, 480);
+    councilsDone = Math.max(councilsDone, node(label, x, 450, arrive));
+  });
+keyMoments.push(councilsDone);
+
+// Vice presidents and campus directors
+const vpStart = 8.4;
+let vpsDone = 0;
+[['Vice President for Administration and Finance', 730, 380, 80],
+ ['Vice President for Academic Affairs', 1825, 380, 80],
+ ['Vice President for Research, Extension, Training and Innovation', 2625, 380, 80],
+ ['Campus Director, Mosqueda Campus', 3150, 300, 64],
+ ['Campus Director, Baterna Campus', 3500, 300, 64]]
+  .forEach(([label, x, w, h]) => {
+    const arrive = edge(`M1860 390 V560 H${x} V${620 - h / 2}`, vpStart, 720);
+    vpsDone = Math.max(vpsDone, node(label, x, 620, arrive, w, h));
+  });
+keyMoments.push(vpsDone);
+
+// Administration and Finance branch
+const vpafStart = 12.6;
+let vpafDone = 0;
+const vpafUnits = [['Administrative Division', 220], ['Bids and Awards Committee', 560], ['Finance Division', 900], ['Economic Development Center', 1240]];
+const vpafArrivals = {};
+vpafUnits.forEach(([label, x]) => {
+  const arrive = edge(`M730 660 V705 H${x} V748`, vpafStart, 650);
+  vpafArrivals[label] = node(label, x, 780, arrive);
+  vpafDone = Math.max(vpafDone, vpafArrivals[label]);
+});
+vpafDone = Math.max(vpafDone, spineColumn(
+  ['Human Resource Management Office', 'Records and Archives Office', 'General Services Office',
+   'Cashier Office', 'Procurement Office', 'Supply and Property Management Office'],
+  70, 780, 40, 220, 900, 70, vpafArrivals['Administrative Division'] - 0.3));
+vpafDone = Math.max(vpafDone, spineColumn(
+  ['Accounting Office', 'Budget Office'],
+  750, 780, 720, 900, 900, 750, vpafArrivals['Finance Division'] - 0.3));
+keyMoments.push(vpafDone);
+
+// Academic Affairs branch
+const vpaaStart = 17.4;
+const vpaaDone = Math.max(
+  spineColumn(['Graduate School', 'College of Agricultural Sciences', 'College of Science and Technology',
+    'College of Teacher Education', 'College of Tourism and Hospitality Management', 'College of Criminal Justice Education',
+    'College of Business and Management', 'College of Arts and Sciences', 'College of Engineering and Industrial Technology',
+    'Open University System Office'], 1825, 660, 1825, 1650, 780, 1800, vpaaStart, 700),
+  spineColumn(['Office of Student Development and Services', 'University Medical Office', 'University Guidance Office',
+    "Registrar's Office", 'University Library', 'National Service Training Program Office',
+    'Instructional Materials Development Office', 'Sports and Wellness Office',
+    'Cultural Affairs, Traditional and Contemporary Arts Office'], 1825, 660, 1825, 2000, 780, 1850, vpaaStart, 700));
+keyMoments.push(vpaaDone);
+
+// Research, Extension, Training and Innovation branch
+const vpretiStart = 21.2;
+const vpretiDone = Math.max(
+  spineColumn(['University Research and Development Office', 'Research Ethics Review Committee', 'Statistical Data Processing Center',
+    'Industrial Technology Research and Development Center', 'Mango and Tropical Fruits Research Center',
+    'Intellectual Property Management Office'], 2625, 660, 2625, 2450, 780, 2600, vpretiStart),
+  spineColumn(['University Extension, Training and Development Services', 'University Skills Training Center',
+    'University Assessment Center', 'Affiliate Renewable Energy Center', 'Food Innovation Center',
+    'Center for Journal Publications'], 2625, 660, 2625, 2800, 780, 2650, vpretiStart));
+keyMoments.push(vpretiDone);
+
+// Units under the Office of the President
+const staffStart = 24.6;
+const staffDone = Math.max(
+  spineColumn(['Executive Assistant to the President', 'Information and Communications Technology Unit', 'Internal Audit Unit',
+    'Project Management Unit', 'Gender and Development Office', 'International Affairs and External Linkages Office'],
+    3325, 560, 3325, 3150, 780, 3300, staffStart),
+  spineColumn(['Legal Unit', 'Information Unit', 'Planning Unit', 'Quality Assurance Office', 'Alumni Affairs Office',
+    'Public Image and Related Creative Affairs Office'], 3325, 560, 3325, 3500, 780, 3350, staffStart));
+keyMoments.push(staffDone);
+
+const TITLE_AT = 30.6;
+keyMoments.push(TITLE_AT);
+
+const captions = [
+  { a: 3.0, b: 5.6, h: 'Board of Regents', s: 'and the University President' },
+  { a: 6.0, b: 8.6, h: 'The Councils', s: 'Research & Extension · Administrative · Academic · Executive' },
+  { a: 9.6, b: 12.4, h: 'Vice Presidents & Campus Directors', s: 'Three vice presidencies · Mosqueda and Baterna campuses' },
+  { a: 13.4, b: 17.0, h: 'Administration and Finance', s: 'Administrative and Finance Divisions · Bids and Awards' },
+  { a: 17.8, b: 20.8, h: 'Academic Affairs', s: 'Eight colleges · Graduate School · student services' },
+  { a: 21.6, b: 24.2, h: 'Research, Extension, Training & Innovation', s: 'Research centers · extension and training services' },
+  { a: 25.0, b: 27.8, h: 'Office of the President', s: 'Twelve units serving the whole university' }
+];
+
+// Camera keyframes: [time, centre x, centre y, width to fit on wide screens, width to fit on tall phone screens]
+const cameraKeys = [
+  [0, 1860, 40, 800, 700], [2.0, 1860, 40, 800, 700], [3.6, 1860, 130, 760, 700], [5.0, 1860, 240, 1150, 1000],
+  [6.4, 1860, 380, 1700, 1500], [8.6, 1860, 420, 1900, 1600], [11.6, 1845, 600, 3700, 3500], [12.6, 1845, 600, 3700, 3500],
+  [13.5, 730, 1180, 1700, 1450], [16.8, 730, 1180, 1700, 1450], [17.6, 1825, 1400, 2400, 760], [20.6, 1825, 1400, 2400, 760],
+  [21.4, 2625, 1130, 1450, 760], [24.0, 2625, 1130, 1450, 760], [24.8, 3325, 1130, 1450, 760], [27.6, 3325, 1130, 1450, 760],
+  [29.4, 1845, 880, 3750, 3600], [END, 1845, 880, 3950, 3750]
+];
+
+// ---------- Camera: fit the chosen region into whatever screen shape we have ----------
+let viewBox = { x: 0, y: 0, w: 1600, h: 900 }, screenW = 0, screenH = 0, dpr = 1;
+function placeCamera(time) {
+  let i = 0;
+  while (i < cameraKeys.length - 2 && time > cameraKeys[i + 1][0]) i++;
+  const from = cameraKeys[i], to = cameraKeys[i + 1];
+  const k = ease(progress(time, from[0], to[0]));
+  const centreX = from[1] + (to[1] - from[1]) * k;
+  const centreY = from[2] + (to[2] - from[2]) * k;
+  const isTall = screenW < screenH;
+  const widthIndex = isTall ? 4 : 3;
+  const regionW = from[widthIndex] + (to[widthIndex] - from[widthIndex]) * k;
+  const regionH = regionW * 0.5625;
+  const aspect = screenW / screenH;
+  viewBox = aspect > regionW / regionH ? { w: regionH * aspect, h: regionH } : { w: regionW, h: regionW / aspect };
+  viewBox.x = centreX - viewBox.w / 2;
+  viewBox.y = centreY - viewBox.h / 2;
+  svg.setAttribute('viewBox', `${viewBox.x} ${viewBox.y} ${viewBox.w} ${viewBox.h}`);
+}
+function resize() {
+  screenW = innerWidth; screenH = innerHeight;
+  dpr = Math.min(2, devicePixelRatio || 1);
+  canvas.width = screenW * dpr; canvas.height = screenH * dpr;
+}
+addEventListener('resize', resize);
+resize();
+
+// ---------- Embers ----------
+let particles = [];
+function spawnEmber(x, y, burst) {
+  if (particles.length > 700) return;
+  particles.push({
+    x, y,
+    vx: (Math.random() - .5) * (burst ? 2.2 : .4),
+    vy: -(burst ? 1 + Math.random() * 2.2 : .3 + Math.random() * .7),
+    life: 1,
+    decay: burst ? .015 + Math.random() * .02 : .003 + Math.random() * .004,
+    r: burst ? 1 + Math.random() * 2 : .8 + Math.random() * 1.6
+  });
+}
+function drawEmbers(heat) {
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.clearRect(0, 0, screenW, screenH);
+  if (Math.random() < .35 * heat + .08) spawnEmber(Math.random() * screenW, screenH + 10, false);
+  ctx.globalCompositeOperation = 'lighter';
+  particles = particles.filter(p => p.life > 0);
+  for (const p of particles) {
+    p.x += p.vx + Math.sin(p.y * .02) * .3; p.y += p.vy; p.vy -= .004; p.life -= p.decay;
+    const a = Math.max(0, p.life);
+    ctx.fillStyle = `rgba(255,${150 + a * 90 | 0},${60 * a | 0},${a})`;
+    ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 7); ctx.fill();
+  }
+}
+
+// ---------- Sound: optional forge drone + anvil strikes ----------
+let audio = null, soundOn = false, master;
+function initAudio() {
+  audio = new (window.AudioContext || window.webkitAudioContext)();
+  master = audio.createGain(); master.gain.value = 0; master.connect(audio.destination);
+  const lowpass = audio.createBiquadFilter(); lowpass.type = 'lowpass'; lowpass.frequency.value = 320; lowpass.connect(master);
+  [55, 82.4, 110.3].forEach((freq, i) => {
+    const osc = audio.createOscillator(), gain = audio.createGain();
+    osc.type = 'sawtooth'; osc.frequency.value = freq; gain.gain.value = [.09, .05, .025][i];
+    osc.connect(gain).connect(lowpass); osc.start();
+  });
+  const lfo = audio.createOscillator(), lfoGain = audio.createGain();
+  lfo.frequency.value = .07; lfoGain.gain.value = 160; lfo.connect(lfoGain).connect(lowpass.frequency); lfo.start();
+}
+function anvilStrike() {
+  if (!audio || !soundOn) return;
+  const now = audio.currentTime;
+  const thump = audio.createOscillator(), thumpGain = audio.createGain();
+  thump.frequency.setValueAtTime(90, now); thump.frequency.exponentialRampToValueAtTime(38, now + .7);
+  thumpGain.gain.setValueAtTime(.7, now); thumpGain.gain.exponentialRampToValueAtTime(.001, now + 1.8);
+  thump.connect(thumpGain).connect(master); thump.start(now); thump.stop(now + 1.9);
+  [523, 787, 1191].forEach((freq, i) => {
+    const ring = audio.createOscillator(), ringGain = audio.createGain();
+    ring.frequency.value = freq;
+    ringGain.gain.setValueAtTime(.06 / (i + 1), now); ringGain.gain.exponentialRampToValueAtTime(.0005, now + 2.4);
+    ring.connect(ringGain).connect(master); ring.start(now); ring.stop(now + 2.5);
+  });
+}
+$('#snd').addEventListener('click', async () => {
+  try {
+    if (!audio) initAudio();
+    await audio.resume();
+    soundOn = !soundOn;
+    master.gain.setTargetAtTime(soundOn ? .55 : 0, audio.currentTime, .4);
+    $('#snd').textContent = soundOn ? 'Sound on' : 'Sound off';
+  } catch (e) { $('#snd').textContent = 'No audio'; }
+});
+
+// ---------- Timeline ----------
+const mixColour = (a, b, k) => '#' + [0, 2, 4].map(i =>
+  Math.round(parseInt(a.substr(i, 2), 16) * (1 - k) + parseInt(b.substr(i, 2), 16) * k).toString(16).padStart(2, '0')).join('');
+const captionEl = $('#cap'), titleEl = $('#title');
+let startedAt = performance.now(), strikesDone = new Set();
+
+function render(time, still) {
+  placeCamera(time);
+  const cooled = progress(time, 28, 33);
+  $('#core').setAttribute('stroke', mixColour('ffd27a', 'c08a4a', cooled));
+  $('#hot').setAttribute('opacity', 1 - cooled);
+  $('#glowM').setAttribute('opacity', .35 - .25 * cooled);
+  $('#glowW').setAttribute('opacity', .16 - .12 * cooled + .05 * Math.sin(time * 3) * (1 - cooled));
+
+  const litColour = mixColour('ffd890', 'd9b27a', cooled);
+  for (const label of labels) {
+    const k = progress(time, label.at, label.at + 0.5);
+    label.el.setAttribute('fill', mixColour('6f6253', litColour.slice(1), k));
+  }
+
+  const scale = screenW / viewBox.w;
+  for (const seg of segments) {
+    const p = ease(progress(time, seg.a, seg.b));
+    seg.metal.setAttribute('stroke-dashoffset', seg.length * (1 - p));
+    const flowing = p > 0 && p < 1;
+    seg.tip.setAttribute('opacity', flowing ? 1 : 0);
+    if (flowing) {
+      const point = seg.groove.getPointAtLength(seg.length * p);
+      seg.tip.setAttribute('cx', point.x); seg.tip.setAttribute('cy', point.y);
+      if (!still && Math.random() < (seg.pour ? .6 : .5)) {
+        spawnEmber((point.x - viewBox.x) * scale, (point.y - viewBox.y) * scale, true);
+      }
+    }
+  }
+
+  let caption = null;
+  for (const c of captions) if (time >= c.a && time <= c.b) caption = c;
+  if (caption) {
+    captionEl.querySelector('b').textContent = caption.h;
+    captionEl.querySelector('i').textContent = caption.s;
+    captionEl.style.opacity = Math.min(progress(time, caption.a, caption.a + .6), 1 - progress(time, caption.b - .6, caption.b));
+  } else captionEl.style.opacity = 0;
+
+  const titleIn = progress(time, TITLE_AT, TITLE_AT + 2);
+  titleEl.style.opacity = titleIn;
+  titleEl.style.transform = `scale(${1.06 - .06 * ease(titleIn)})`;
+  svg.style.opacity = 1 - .6 * progress(time, TITLE_AT - .4, TITLE_AT + 1.6);
+  svg.style.filter = time < 1.5 ? `brightness(${.3 + .7 * progress(time, 0, 1.5)})` : '';
+
+  for (const moment of keyMoments) {
+    if (time >= moment && !strikesDone.has(moment)) { strikesDone.add(moment); anvilStrike(); }
+  }
+  if (!still) drawEmbers(1 - cooled * .6);
+}
+
+function loop(now) {
+  const time = Math.min(END, (now - startedAt) / 1000);
+  render(time, false);
+  if (time < END || particles.length) requestAnimationFrame(loop);
+}
+const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+$('#replay').addEventListener('click', () => {
+  startedAt = performance.now(); strikesDone = new Set(); particles = [];
+  if (reduceMotion) render(34, true); else requestAnimationFrame(loop);
+});
+if (reduceMotion) render(34, true); else requestAnimationFrame(loop);
+}
+</script>
+</body>
+</html>
