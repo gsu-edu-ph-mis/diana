@@ -165,7 +165,7 @@ get_header(); ?>
 							<div class="official-photo-2 mb-3">
 								<img src="<?= get_stylesheet_directory_uri(); ?>/images/officials/adrian.forca.jpg" width="250" height="250" alt="Profile Photo">
 							</div>
-							<h3 class="h3">Dr. Adrian J. Forca</h3>
+							<h3 class="h3">Asso. Prof. Adrian J. Forca</h3>
 							<h4 class="h4">Dean, College of Science and Technology (CST)</h4>
 							<div class="h5">
 								<a href="#">
